@@ -21,9 +21,13 @@
       max-width: 900px;
       margin: 0 auto 2rem;
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
     }
+    nav::-webkit-scrollbar { display: none; }
 
     nav a {
       font-size: 0.75rem;
@@ -34,6 +38,7 @@
       border: 0.5px solid #333;
       color: #666;
       transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap; flex-shrink: 0;
     }
 
     nav a:hover { color: #c9a84c; border-color: #c9a84c55; }
@@ -290,7 +295,7 @@
   <div class="page-hero">
     <div class="page-hero-text">
       <h1>STYLE WORDS</h1>
-      <p>スタイルワード辞典 — Sunoのstyle欄で使えるキーワード集</p>
+      <p>Sunoのstyle欄キーワード集</p>
       <div class="header-line"></div>
     </div>
     <img src="images/chara-cats.png" class="page-hero-img" alt="">

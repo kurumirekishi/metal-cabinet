@@ -21,8 +21,13 @@
       max-width: 900px;
       margin: 0 auto 2rem;
       display: flex;
-      gap: 12px;
+      gap: 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 4px;
     }
+    nav::-webkit-scrollbar { display: none; }
 
     nav a {
       font-size: 0.75rem;
@@ -33,6 +38,7 @@
       border: 0.5px solid #333;
       color: #666;
       transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap; flex-shrink: 0;
     }
 
     nav a:hover { color: #c9a84c; border-color: #c9a84c55; }
@@ -424,7 +430,7 @@
   <div class="page-hero">
     <div class="page-hero-text">
       <h1>INSTRUMENT EFFECTS</h1>
-      <p>楽器エフェクト辞典 — この音を入れると、こんな雰囲気になる</p>
+      <p>楽器エフェクト辞典</p>
       <div class="header-line"></div>
     </div>
     <img src="images/chara-wolf.png" class="page-hero-img" alt="">

@@ -14,11 +14,13 @@
       min-height: 100vh; padding: 2rem 1rem;
     }
 
-    nav { max-width: 1100px; margin: 0 auto 2rem; display: flex; gap: 12px; }
+    nav { max-width: 1100px; margin: 0 auto 2rem; display: flex; gap: 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+    nav::-webkit-scrollbar { display: none; }
     nav a {
       font-size: 0.75rem; letter-spacing: 0.08em; text-decoration: none;
       padding: 5px 16px; border-radius: 20px; border: 0.5px solid #333;
       color: #666; transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap; flex-shrink: 0;
     }
     nav a:hover { color: #c9a84c; border-color: #c9a84c55; }
     nav a.active { color: #c9a84c; border-color: #c9a84c55; }
@@ -279,7 +281,7 @@
   <div class="page-hero">
     <div class="page-hero-text">
       <h1>METAL HISTORY</h1>
-      <p>メタル音楽の誕生と進化 — ジャンル家系図と歴史年表</p>
+      <p>メタル音楽の誕生と進化</p>
       <div class="header-line"></div>
     </div>
     <img src="images/chara-band.png" class="page-hero-img" alt="">
@@ -639,9 +641,11 @@
     }
 
     function positionPopup(e, popup) {
+      const pw = Math.min(340, window.innerWidth * 0.9);
       let x = e.clientX + 18, y = e.clientY - 10;
-      if (x + 360 > window.innerWidth)  x = e.clientX - 378;
-      if (y + 250 > window.innerHeight) y = e.clientY - 260;
+      if (x + pw + 10 > window.innerWidth)  x = e.clientX - pw - 18;
+      if (x < 10) x = 10;
+      if (y + 260 > window.innerHeight) y = e.clientY - 260;
       if (y < 10) y = 10;
       popup.style.left = x + 'px';
       popup.style.top  = y + 'px';
