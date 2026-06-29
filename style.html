@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スタイルワード辞典 — METAL CABINET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    nav {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 0.5px solid #333;
+      color: #666;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover { color: #c9a84c; border-color: #c9a84c55; }
+    nav a.active { color: #c9a84c; border-color: #c9a84c55; }
+
+    header { text-align: center; margin-bottom: 2.5rem; }
+    header h1 { font-size: 2rem; font-weight: 500; color: #f0f0f0; letter-spacing: 0.1em; }
+    header p { font-size: 0.85rem; color: #666; margin-top: 0.5rem; letter-spacing: 0.05em; }
+
+    .header-line {
+      width: 80px; height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin: 1rem auto 0;
+    }
+
+    .filter-section { max-width: 900px; margin: 0 auto 2rem; }
+
+    .filter-label {
+      font-size: 0.7rem; color: #666;
+      letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem;
+    }
+
+    .filter-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .filter-tag {
+      font-size: 0.8rem; padding: 5px 16px; border-radius: 20px;
+      border: 0.5px solid #333; cursor: pointer; letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s; color: #888; background: #111;
+    }
+
+    .filter-tag.all:hover, .filter-tag.all.active { background: #c0392b; color: #fff; border-color: #c0392b; }
+    .filter-tag.bright:hover { color: #f0c040; border-color: #f0c04088; }
+    .filter-tag.bright.active { background: #f0c040; color: #111; border-color: #f0c040; }
+    .filter-tag.dark:hover { color: #c0392b; border-color: #c0392b88; }
+    .filter-tag.dark.active { background: #c0392b; color: #fff; border-color: #c0392b; }
+    .filter-tag.texture:hover { color: #7a9fcb; border-color: #7a9fcb88; }
+    .filter-tag.texture.active { background: #7a9fcb; color: #111; border-color: #7a9fcb; }
+    .filter-tag.rhythm:hover { color: #8ecf8e; border-color: #8ecf8e88; }
+    .filter-tag.rhythm.active { background: #8ecf8e; color: #111; border-color: #8ecf8e; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #111; border: 0.5px solid #2a2a2a;
+      border-radius: 6px; padding: 1.2rem 1.4rem;
+      position: relative; overflow: hidden;
+      cursor: pointer; transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: #444; }
+
+    .card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+    }
+
+    .card[data-category="bright"]::before { background: linear-gradient(90deg, #c9a84c, #f0c040); }
+    .card[data-category="dark"]::before   { background: linear-gradient(90deg, #8b0000, #c0392b); }
+    .card[data-category="texture"]::before { background: linear-gradient(90deg, #2c5f8a, #7a9fcb); }
+    .card[data-category="rhythm"]::before  { background: linear-gradient(90deg, #2a6b2a, #8ecf8e); }
+
+    .card-header {
+      display: flex; align-items: baseline;
+      justify-content: space-between; margin-bottom: 8px;
+    }
+
+    .card-name { font-size: 1rem; font-weight: 500; color: #f0f0f0; letter-spacing: 0.02em; }
+
+    .card-category {
+      font-size: 0.65rem; letter-spacing: 0.05em;
+      padding: 2px 8px; border-radius: 10px; border: 0.5px solid;
+    }
+
+    .cat-bright { color: #f0c040; border-color: #f0c04055; }
+    .cat-dark   { color: #c0392b; border-color: #c0392b55; }
+    .cat-texture { color: #7a9fcb; border-color: #7a9fcb55; }
+    .cat-rhythm { color: #8ecf8e; border-color: #8ecf8e55; }
+
+    .card-divider {
+      width: 24px; height: 1px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin: 8px 0 10px;
+    }
+
+    .card-ja { font-size: 0.8rem; color: #bbb; line-height: 1.55; margin-bottom: 8px; }
+
+    .card-genres { font-size: 0.71rem; color: #666; margin-bottom: 10px; line-height: 1.5; }
+    .card-genres span { color: #c9a84c; margin-right: 4px; }
+
+    .suno-box {
+      background: #0d0d0d; border-radius: 4px;
+      padding: 7px 10px; border-left: 2px solid #c0392b;
+    }
+
+    .suno-label {
+      font-size: 0.62rem; color: #555;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px;
+    }
+
+    .suno-text { font-size: 0.75rem; font-family: 'Courier New', monospace; color: #e0e0e0; }
+
+    .card.hidden { display: none; }
+
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.85); z-index: 100;
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #111; border: 0.5px solid #333;
+      border-radius: 6px; padding: 1.8rem 2rem;
+      max-width: 520px; width: 100%; position: relative;
+    }
+
+    .modal::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; border: none; color: #555; font-size: 1.2rem; cursor: pointer;
+    }
+
+    .modal-close:hover { color: #c0392b; }
+
+    .modal-title { font-size: 1.3rem; font-weight: 500; color: #f0f0f0; margin-bottom: 4px; letter-spacing: 0.04em; }
+    .modal-cat { font-size: 0.72rem; margin-bottom: 1.2rem; }
+
+    .modal-divider {
+      width: 32px; height: 1px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-section-label {
+      font-size: 0.65rem; color: #666;
+      letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
+    }
+
+    .modal-text { font-size: 0.85rem; color: #ccc; line-height: 1.7; margin-bottom: 1.2rem; }
+
+    .modal-pairs { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .pair-tag {
+      font-size: 0.72rem; padding: 3px 10px; border-radius: 12px;
+      background: #1a1a1a; border: 0.5px solid #333;
+      color: #999; font-family: 'Courier New', monospace;
+    }
+
+    footer { text-align: center; margin-top: 3rem; font-size: 0.7rem; color: #333; letter-spacing: 0.06em; }
+
+    @keyframes float {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes glowPulse {
+      0%   { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+      40%  { color: #e05540; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
+      100% { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+    }
+
+    .page-hero {
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1008 50%, #0a0a0a 100%);
+      border: 0.5px solid #2a1f0a;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 75% 50%, rgba(201,168,76,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .page-hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 2.5rem;
+      flex-shrink: 0;
+      max-width: 460px;
+    }
+
+    .page-hero h1 {
+      font-family: 'Metal Mania', 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      color: #c9a84c;
+      letter-spacing: 0.12em;
+      animation: glowPulse 3.5s ease-in-out infinite;
+      line-height: 1.1;
+    }
+
+    .page-hero p {
+      font-size: 0.82rem;
+      color: #5a5040;
+      margin-top: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+
+    .page-hero .header-line {
+      margin-top: 1.2rem;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .page-hero-img {
+      position: absolute;
+      right: -10px;
+      bottom: 0;
+      height: 115%;
+      width: auto;
+      max-width: 60%;
+      object-fit: contain;
+      object-position: bottom right;
+      animation: float 4s ease-in-out infinite;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 22px rgba(201,168,76,0.25));
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">ジャンル辞典</a>
+    <a href="instruments.html">楽器エフェクト辞典</a>
+    <a href="history.html">メタル史</a>
+    <a href="style.html" class="active">スタイルワード</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-text">
+      <h1>STYLE WORDS</h1>
+      <p>スタイルワード辞典 — Sunoのstyle欄で使えるキーワード集</p>
+      <div class="header-line"></div>
+    </div>
+    <img src="images/chara-cats.png" class="page-hero-img" alt="">
+  </div>
+
+  <div class="filter-section">
+    <p class="filter-label">カテゴリで探す</p>
+    <div class="filter-tags">
+      <span class="filter-tag all active" onclick="filterCards('all', event)">すべて</span>
+      <span class="filter-tag bright" onclick="filterCards('bright', event)">明るい・高揚</span>
+      <span class="filter-tag dark" onclick="filterCards('dark', event)">暗い・重い</span>
+      <span class="filter-tag texture" onclick="filterCards('texture', event)">空気感・質感</span>
+      <span class="filter-tag rhythm" onclick="filterCards('rhythm', event)">テンポ・リズム</span>
+    </div>
+  </div>
+
+  <div class="cards" id="cardGrid">
+
+    <!-- ===== BRIGHT ===== -->
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Epic</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">壮大で英雄的な高揚感。これ一語でシンフォニックメタルらしさが一気に出る最強ワード。</p>
+      <p class="card-genres"><span>→</span>パワーメタル、シンフォニックメタル、ヴァイキングメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">epic</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Triumphant</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">勝利を掴んだ瞬間の高揚感。Epicより具体的で「今まさに勝った」という解放感。</p>
+      <p class="card-genres"><span>→</span>パワーメタル、ハードロック</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">triumphant</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Majestic</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">威厳と荘厳さ。王者の風格。Epicより落ち着いた高貴さがある。</p>
+      <p class="card-genres"><span>→</span>シンフォニックメタル、パワーメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">majestic</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Grandiose</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">大仰なほどの豪華さ。Majesticより「盛りすぎ」感があり、オーケストラ系に最適。</p>
+      <p class="card-genres"><span>→</span>シンフォニックメタル、ネオクラシカルメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">grandiose</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Heroic</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">英雄が決意する・戦う・倒れる。Epicが「場所」ならHeroicは「人物」のイメージ。</p>
+      <p class="card-genres"><span>→</span>パワーメタル、シンフォニックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">heroic</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Uplifting</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">聴いて気分が上がる・背中が押される感覚。メロコアのクリーンコーラスに最適。</p>
+      <p class="card-genres"><span>→</span>メロディックメタルコア、パワーメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">uplifting</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Euphoric</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">多幸感・陶酔感。Upliftingより「飛んでいる」感じが強い。サビのピークに。</p>
+      <p class="card-genres"><span>→</span>シンフォニックメタル、パワーメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">euphoric</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Happy</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">シンプルに楽しくて明るい。カワイイメタルに入れると軽やかさが増す。</p>
+      <p class="card-genres"><span>→</span>カワイイメタル、ハードロック、ケルティックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">happy</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Festival</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">祝祭的な賑やかさ。焚き火・踊り・旅のイメージ。民族系メタルのお祭り感に。</p>
+      <p class="card-genres"><span>→</span>ケルティックメタル、フォークメタル、ペイガンメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">festival</p></div>
+    </div>
+
+    <div class="card" data-category="bright" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Passionate</span>
+        <span class="card-category cat-bright">明るい・高揚</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">情熱的・燃え上がる感情。フラメンコ系の「熱さ」に最適。恋愛・怒り・信念どれにも。</p>
+      <p class="card-genres"><span>→</span>フラメンコメタル、パワーメタル、メタルバラード</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">passionate</p></div>
+    </div>
+
+    <!-- ===== DARK ===== -->
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Melancholy</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">物悲しい哀愁。激しい悲しみでなくしみじみとした切なさ。ゴシックメタルの核心ワード。</p>
+      <p class="card-genres"><span>→</span>ゴシックメタル、メタルバラード、メロデスメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">melancholy</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Sad</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">直球の悲しみ。SunoはMelancholyより素直に受け取りやすい。迷ったらまずこれ。</p>
+      <p class="card-genres"><span>→</span>メタルバラード、ゴシックメタル、メロデスメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">sad</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Somber</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">重苦しく暗い空気。葬儀・弔い・廃墟のイメージ。ドゥーム系の「重い空気」の正体。</p>
+      <p class="card-genres"><span>→</span>ドゥームメタル、フューネラルドゥーム、ゴシックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">somber</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Dark</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">暗さの汎用ワード。ブラック・ドゥーム・ゴシック問わず使える万能の「暗さ指定」。</p>
+      <p class="card-genres"><span>→</span>ブラックメタル全般、ドゥームメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">dark</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Ominous</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">不吉・禍々しい予感。「何か来る」というジリジリした緊張感。イントロに最強の引き。</p>
+      <p class="card-genres"><span>→</span>ブラックメタル、ドゥームメタル、シンフォニックブラック</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">ominous</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Brooding</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">じっとりした内向きの暗さ。「煮えたぎる感情を内に秘めた」感じ。ゴシック・オルタナに。</p>
+      <p class="card-genres"><span>→</span>ゴシックメタル、オルタナティブメタル、ドゥームメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">brooding</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Sinister</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">邪悪・不穏。Darkより「意図的な悪意」がある。ブラックメタルの世界観に直結。</p>
+      <p class="card-genres"><span>→</span>ブラックメタル、シンフォニックブラック、ブラックンドデス</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">sinister</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Grim</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">冷酷・容赦ない厳しさ。ノルウェーブラックメタルが愛した言葉。感傷なしの純粋な厳しさ。</p>
+      <p class="card-genres"><span>→</span>ブラックメタル、メロディックブラックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">grim</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Sorrowful</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">深い悲しみ。Melancholyより能動的で「泣いている」感じ。フューネラルドゥームの核心。</p>
+      <p class="card-genres"><span>→</span>フューネラルドゥーム、ゴシックメタル、メタルバラード</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">sorrowful</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Desolate</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">荒涼とした孤独。何もない荒野・廃墟・宇宙のイメージ。アトモスフェリック系と最高に合う。</p>
+      <p class="card-genres"><span>→</span>アトモスフェリックブラックメタル、フューネラルドゥーム</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">desolate</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Haunting</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">聴いた後も脳内でリプレイされる「取り憑く」美しさ。ゴシックメタルのメロディに最も合う。</p>
+      <p class="card-genres"><span>→</span>ゴシックメタル、アトモスフェリックブラックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">haunting</p></div>
+    </div>
+
+    <div class="card" data-category="dark" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Cold</span>
+        <span class="card-category cat-dark">暗い・重い</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">冷たさ・冬・北欧の凍てつく空気。ブラックメタルの地理的・季節的な核心ワード。</p>
+      <p class="card-genres"><span>→</span>ブラックメタル、メロディックブラックメタル、アトモスフェリック</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">cold</p></div>
+    </div>
+
+    <!-- ===== TEXTURE ===== -->
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Atmospheric</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">空気感・雰囲気重視。音のテクスチャーで場所や時間を作る。アトモスフェリック系の核心。</p>
+      <p class="card-genres"><span>→</span>アトモスフェリックブラックメタル、ポストメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">atmospheric</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Ethereal</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">この世ならぬ幽玄さ。天使的・霊的・透き通った音のイメージ。ブラックゲイズやゴシックに。</p>
+      <p class="card-genres"><span>→</span>ブラックゲイズ、ゴシックメタル、シンフォニックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">ethereal</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Mystical</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">神秘的・謎めいた。森・神話・古代儀式の空気。フォーク・ペイガン系メタルに最適。</p>
+      <p class="card-genres"><span>→</span>フォークメタル、ペイガンメタル、ヴァイキングメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">mystical</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Cinematic</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">映画音楽的な壮大さ。ダイナミクスの起伏が大きく、視覚的なイメージを喚起する。</p>
+      <p class="card-genres"><span>→</span>シンフォニックメタル、プログレッシブメタル、シンフォニックデス</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">cinematic</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Emotional</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">感情的・心に刺さる。明るいも暗いも指定しない「感情の強さ」。Sunoの解釈の余地が広い。</p>
+      <p class="card-genres"><span>→</span>メタルバラード、メロディックメタルコア、ゴシックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">emotional</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Intense</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">張り詰めた強度・密度。Aggressiveより「怒り」より「圧力」のイメージ。テクニカル系に。</p>
+      <p class="card-genres"><span>→</span>スラッシュメタル、テクニカルデスメタル、マスコア</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">intense</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Groovy</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">体が自然に動くノリ感。重くてもグルーヴがあれば乗れる。グルーヴメタルの本質ワード。</p>
+      <p class="card-genres"><span>→</span>グルーヴメタル、サザンメタル、ハードロック</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">groovy</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Gritty</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">荒削り・泥臭い質感。磨かれていない生のリアルさ。サザン・スラッジ系の「土感」に。</p>
+      <p class="card-genres"><span>→</span>サザンメタル、グルーヴメタル、スラッジメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">gritty</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Aggressive</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">攻撃的・前に出る圧力。スラッシュ・コア系の「前のめりの怒り」を表す。</p>
+      <p class="card-genres"><span>→</span>スラッシュメタル、デスラッシュ、メタルコア</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">aggressive</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Chaotic</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">混沌・カオス。予測不能な展開・不規則なリズム。マスコアやブラックのカオス感に。</p>
+      <p class="card-genres"><span>→</span>マスコア、ブラックメタル、ブラックンドデスメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">chaotic</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Ambient</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">環境音楽的な広がり。前景にメロディを置かず「音の空間」を作る。アトモスフェリック系の必須ワード。</p>
+      <p class="card-genres"><span>→</span>アトモスフェリックブラックメタル、ポストメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">ambient</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">A sense of speed</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">BPMだけでなく「速く聴こえる演出」をSunoに指示できる。パワーメタルやスラッシュの疾走感の核心。</p>
+      <p class="card-genres"><span>→</span>スラッシュメタル、パワーメタル、メロデスメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">a sense of speed</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Dreamy</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">夢幻的・ぼんやりした輪郭。リバーブが深くかかった半覚醒の感じ。ブラックゲイズの核心。</p>
+      <p class="card-genres"><span>→</span>ブラックゲイズ、シューゲイザーメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">dreamy</p></div>
+    </div>
+
+    <div class="card" data-category="texture" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Relentless</span>
+        <span class="card-category cat-texture">空気感・質感</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">容赦なく続く・止まらない圧力。ブルデスの高速連打にも、ドゥームの重さにも使える。</p>
+      <p class="card-genres"><span>→</span>ブルータルデスメタル、テクニカルデスメタル、スラッシュ</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">relentless</p></div>
+    </div>
+
+    <!-- ===== RHYTHM ===== -->
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Waltz</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">3/4拍子のワルツリズム。メタルに使うと退廃的な舞踏会の雰囲気になる。ゴシックに最適。</p>
+      <p class="card-genres"><span>→</span>ゴシックメタル、シンフォニックメタル、メタルバラード</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">waltz, 3/4 time</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">6/8 time</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">6/8拍子・揺れる三連符の波。バラード系で「揺さぶる」感情の動きが出る。ケルティック系にも。</p>
+      <p class="card-genres"><span>→</span>メタルバラード、ケルティックメタル、ゴシックメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">6/8 time</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Syncopation</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">拍の裏に音を置くオフビート。リズムに引っ掛かりができてグルーヴ感が一気に上がる。</p>
+      <p class="card-genres"><span>→</span>グルーヴメタル、オルタナティブメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">syncopation, syncopated</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Gallop rhythm</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">馬が駆けるような三連符の疾走リズム。Metallicaの「Battery」が典型例。スラッシュ疾走感の正体。</p>
+      <p class="card-genres"><span>→</span>スラッシュメタル、パワーメタル、デスラッシュ</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">gallop rhythm</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Half-time feel</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">テンポそのままでドラムが半分の速さに聴こえる感覚。一気に曲が重くどっしりする。ブレイクダウンに最強。</p>
+      <p class="card-genres"><span>→</span>メタルコア、グルーヴメタル、ドゥームメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">half-time feel</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Double-time feel</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">テンポそのままでドラムが倍速に聴こえる感覚。ミドルテンポの曲が突然爆走し始める効果。</p>
+      <p class="card-genres"><span>→</span>スラッシュメタル、パワーメタル、デスラッシュ</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">double-time feel</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Blast beat</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">超高速ドラムの連打。バスドラ・スネア・ハイハットを同時に高速で叩く奏法。デス・ブラックの核心。</p>
+      <p class="card-genres"><span>→</span>ブラックメタル、デスメタル全般、ブルータルデスメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">blast beat</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Polyrhythm</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">異なる拍子が同時進行する複雑なリズム。Meshuggahのプログレッシブな複雑さの核心ワード。</p>
+      <p class="card-genres"><span>→</span>エクストリームプログメタル、マスコア、Djent</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">polyrhythm</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Shuffle</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">跳ねる・スウィングするリズム。サザンメタルやブルース系メタルの「乗れる」リズムの正体。</p>
+      <p class="card-genres"><span>→</span>サザンメタル、ハードロック、グルーヴメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">shuffle rhythm, swing</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Slow tempo</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">60BPM以下のゆっくりしたテンポ。ドゥーム系の圧倒的な重さや、バラードの叙情に。</p>
+      <p class="card-genres"><span>→</span>ドゥームメタル、フューネラルドゥーム、メタルバラード</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">slow, slow tempo</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Mid-tempo</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">90〜130BPMの中テンポ。リフとグルーヴを最も活かせる「ちょうどいい速さ」。グルーヴメタルの定位置。</p>
+      <p class="card-genres"><span>→</span>グルーヴメタル、ヘヴィメタル、オルタナティブメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">mid-tempo</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Fast tempo</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">150BPM以上の速いテンポ。スラッシュやデスの疾走感をテンポで指定したい時に。</p>
+      <p class="card-genres"><span>→</span>スラッシュメタル、パワーメタル、デスメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">fast, uptempo</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Driving rhythm</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">前に進む推進力のあるリズム。速い・遅いでなく「止まらず前進する」感覚。スラッシュの基本。</p>
+      <p class="card-genres"><span>→</span>スラッシュメタル、ハードロック、グルーヴメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">driving rhythm</p></div>
+    </div>
+
+    <div class="card" data-category="rhythm" onclick="openModal(this)">
+      <div class="card-header">
+        <span class="card-name">Dissonant</span>
+        <span class="card-category cat-rhythm">テンポ・リズム</span>
+      </div>
+      <div class="card-divider"></div>
+      <p class="card-ja">不協和音・解決しない緊張感。「気持ち悪い・不安」な感触。マスコアやアバンギャルド系の核心。</p>
+      <p class="card-genres"><span>→</span>マスコア、ブラックメタル、エクストリームプログメタル</p>
+      <div class="suno-box"><p class="suno-label">Suno タグ</p><p class="suno-text">dissonant</p></div>
+    </div>
+
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <p class="modal-title" id="modalTitle"></p>
+      <p class="modal-cat" id="modalCat"></p>
+      <div class="modal-divider"></div>
+      <p class="modal-section-label">どんな効果があるか</p>
+      <p class="modal-text" id="modalMood"></p>
+      <p class="modal-section-label">Sunoでの使い方・コツ</p>
+      <p class="modal-text" id="modalTip"></p>
+      <p class="modal-section-label">相性のいいワード</p>
+      <div class="modal-pairs" id="modalPairs"></div>
+    </div>
+  </div>
+
+  <footer><p>METAL CABINET — アトリエひす鳥</p></footer>
+
+  <script>
+    const details = {
+      'Epic':         { mood: 'メタルで最も汎用性の高いワード。聴いただけで「壮大な何かが始まる」予感を与える。シンフォニックからパワーメタルまで横断的に機能する。', tip: '単独でも強力だが "orchestral, epic" や "epic, heroic" のように組み合わせると方向性がより明確に。ダークな曲に入れるとシンフォニックブラック寄りになる。', pairs: ['orchestral', 'heroic', 'majestic', 'cinematic', 'grandiose'] },
+      'Triumphant':   { mood: 'Epicに「今まさに勝った」という具体的な瞬間を加えたもの。クライマックスやサビに入れると一気に解放感が生まれる。', tip: '"triumphant, emotional" で泣けるクライマックスに。バラードのサビ前から入れると感動的な高揚感が出る。', pairs: ['epic', 'heroic', 'uplifting', 'emotional', 'powerful'] },
+      'Majestic':     { mood: 'Epicより「静的な威厳」がある。王者が玉座に座っている感じ。動きより「存在感」を表す。', tip: '"majestic, slow tempo" で重厚な荘厳さに。"majestic, orchestral" でシンフォニックメタルの鉄板になる。', pairs: ['orchestral', 'epic', 'stately', 'powerful', 'grandiose'] },
+      'Grandiose':    { mood: 'Majesticより「盛りすぎ」感がある大仰な豪華さ。オペラ的な誇張表現。ネオクラシカル・シンフォニック系に最適。', tip: '"grandiose, orchestral, cinematic" でフルオーケストラ的なサウンドに指定できる。', pairs: ['orchestral', 'cinematic', 'majestic', 'epic', 'operatic'] },
+      'Heroic':       { mood: 'Epicが「場所」ならHeroicは「人物」のイメージ。英雄が決意する・戦う・倒れる場面すべてに使える。', tip: '"heroic, triumphant" で勝利の場面に。"heroic, melancholy" で悲劇的英雄に。組み合わせで全然違う曲になる。', pairs: ['epic', 'triumphant', 'powerful', 'majestic', 'melodic'] },
+      'Uplifting':    { mood: '聴く人の心を「上向き」にする。泣いていても笑顔になれる、前向きになれる感覚。メロコアのクリーンコーラスに最適。', tip: '"uplifting, emotional" でメロコアの感動パートが作れる。"uplifting, fast" で疾走する明るさに。', pairs: ['emotional', 'powerful', 'melodic', 'euphoric', 'hopeful'] },
+      'Euphoric':     { mood: '多幸感・陶酔感。Upliftingより「飛んでいる」感じが強い。サビのピークに使うとリスナーが持っていかれる。', tip: '"euphoric, anthem" でアンセム的な大合唱感に。"euphoric, orchestral" でシンフォニックな解放感に。', pairs: ['anthem', 'uplifting', 'triumphant', 'powerful', 'soaring'] },
+      'Happy':        { mood: 'シンプルで素直な明るさ。カワイイメタルやケルティックメタルの「楽しい！」を直球で表現できる。', tip: '"happy, energetic" で楽しい疾走感に。"happy, heavy" でカワイイメタルのギャップが生まれる。', pairs: ['energetic', 'uplifting', 'bright', 'catchy', 'playful'] },
+      'Festival':     { mood: '焚き火の周りで踊るような祝祭感。ケルティック・フォーク系の「お祭り」のムードを一語で指定できる。', tip: '"festival, folk, celtic" で祭りの夜の雰囲気に。"festival, pagan" で儀式的な祝祭感に。', pairs: ['folk', 'celtic', 'energetic', 'uplifting', 'tribal'] },
+      'Passionate':   { mood: '情熱の炎が燃えている感覚。恋愛・怒り・信念どれにも使える。フラメンコ系の「熱さ」に直結。', tip: '"passionate, flamenco" で情熱のスペイン感に。"passionate, emotional" でメタルバラードの核心に。', pairs: ['emotional', 'intense', 'powerful', 'melodic', 'fiery'] },
+      'Melancholy':   { mood: '「物悲しい」という日本語が最も近い。激しい悲しみではなく、しみじみとした切なさ。ゴシックメタルの核心ワード。', tip: '"melancholy, gothic" でゴシックメタルの核心に。"melancholy, melodic" でメロデスの叙情パートに。', pairs: ['gothic', 'atmospheric', 'dark', 'sorrowful', 'haunting'] },
+      'Sad':          { mood: 'シンプルで直球の悲しみ。SunoはMelancholyより素直に受け取りやすい傾向がある。組み合わせも効く。', tip: '"sad, melodic" で感情的なメロディに。"sad, heavy" でゴシックドゥームの重い悲しみに。迷ったらこれから。', pairs: ['melodic', 'emotional', 'melancholy', 'dark', 'atmospheric'] },
+      'Somber':       { mood: 'Darkより重くMelancholyより静か。葬儀・弔い・廃墟の空気感。ドゥーム系の「重い空気」の正体。', tip: '"somber, slow tempo" でフューネラルドゥームの重さに。"somber, orchestral" で葬送行進曲的に。', pairs: ['dark', 'slow', 'heavy', 'melancholy', 'desolate'] },
+      'Dark':         { mood: '暗さの汎用ワード。これ一語でSunoに「暗い方向性」を伝えられる。組み合わせ次第でどんな暗さにもなる。', tip: '"dark, aggressive" でブラックメタル系に。"dark, atmospheric" でアトモスフェリック系に。汎用性が最高。', pairs: ['heavy', 'aggressive', 'atmospheric', 'ominous', 'grim'] },
+      'Ominous':      { mood: '不吉な予感・禍々しい前触れ。「何かが来る」というジリジリした緊張感。イントロに入れると最強の引き。', tip: '"ominous, building" で緊張が高まるイントロに。"ominous, orchestral" で映画的な不吉さに。', pairs: ['dark', 'sinister', 'haunting', 'tense', 'atmospheric'] },
+      'Brooding':     { mood: '内に秘めた感情が煮えたぎっている感じ。爆発する前の沈黙。ゴシックやオルタナの「押し殺した怒り」。', tip: '"brooding, slow tempo" でじっとりした暗さに。"brooding, intense" で爆発直前の緊張感に。', pairs: ['dark', 'intense', 'melancholy', 'gothic', 'heavy'] },
+      'Sinister':     { mood: '悪意を持った邪悪さ。Darkより「意図的な悪」がある。ブラックメタルの反社会的・悪魔的な世界観に。', tip: '"sinister, grim" でブラックメタルの邪悪な核心に。"sinister, orchestral" でシンフォニックブラックに。', pairs: ['grim', 'dark', 'ominous', 'evil', 'cold'] },
+      'Grim':         { mood: 'ノルウェーブラックメタルが愛した言葉。感傷なしの純粋な厳しさ・冷酷さ。感情より「現実の冷たさ」。', tip: '"grim, cold, black metal" でノルウェーブラックの本質に。"grim, relentless" で容赦ない重圧感に。', pairs: ['cold', 'raw', 'sinister', 'relentless', 'dark'] },
+      'Sorrowful':    { mood: 'Melancholyより能動的な悲しみ。「泣いている」感じ。フューネラルドゥームの極限的な悲嘆に最適。', tip: '"sorrowful, slow tempo" でフューネラルドゥームの絶望的な重さに。"sorrowful, melodic" でメタルバラードに。', pairs: ['melancholy', 'dark', 'slow', 'atmospheric', 'haunting'] },
+      'Desolate':     { mood: '何もない荒野。廃墟・宇宙の孤独感。音の少なさも表現の一部になる。アトモスフェリック系と最高に相性がいい。', tip: '"desolate, ambient" で空虚な空間感に。"desolate, cold" でアトモスフェリックブラックの孤独な荒野に。', pairs: ['cold', 'atmospheric', 'ambient', 'bleak', 'somber'] },
+      'Haunting':     { mood: '聴いた後も脳内でリプレイされる「取り憑く」美しさ。ゴシックメタルのメロディに最も合う言葉。', tip: '"haunting, melodic" でゴシックの印象的なメロディに。"haunting, atmospheric" で霧の中を漂うような音に。', pairs: ['atmospheric', 'gothic', 'melancholy', 'ethereal', 'dark'] },
+      'Cold':         { mood: '冬・北欧・氷原の感覚。ブラックメタルの地理的・季節的なテクスチャーを一語で指定できる。', tip: '"cold, grim" でノルウェーブラックの本質に。"cold, atmospheric" で冬の夜明けのような空間感に。', pairs: ['grim', 'dark', 'atmospheric', 'desolate', 'raw'] },
+      'Atmospheric':  { mood: '音楽の「空気感」を重視する方向性の指定。音が前景でなく「空間を満たす」感じになる。', tip: '"atmospheric black metal" のようにジャンル名とセットで使うと超強力。単体でも雰囲気重視の曲になる。', pairs: ['ambient', 'ethereal', 'dark', 'cold', 'immersive'] },
+      'Ethereal':     { mood: '天上的・霊的な透き通り感。重いギターと組み合わせると「天国と地獄の同居」が生まれる。', tip: '"ethereal, heavy" でブラックゲイズの本質に。"ethereal, orchestral" でシンフォニック系の天上感に。', pairs: ['atmospheric', 'dreamy', 'celestial', 'haunting', 'ambient'] },
+      'Mystical':     { mood: '神秘的・謎めいた。森・神話・古代儀式の空気。フォーク・ペイガン系メタルのテーマに直結する。', tip: '"mystical, folk, pagan" で古代儀式の雰囲気に。"mystical, atmospheric" で霧の森の感じに。', pairs: ['folk', 'pagan', 'atmospheric', 'dark', 'ancient'] },
+      'Cinematic':    { mood: '映画のサントラのような起伏。ダイナミクスが大きく、映像が浮かぶような音楽になる。', tip: '"cinematic, orchestral, epic" で映画のクライマックス感に。"cinematic, dark" でホラー映画的に。', pairs: ['orchestral', 'epic', 'atmospheric', 'dramatic', 'powerful'] },
+      'Emotional':    { mood: '感情の強さを指定する。明るいも暗いも指定しないので、Sunoが文脈から判断する余地が生まれる。', tip: '他のワードと組み合わせて使うのが効果的。"emotional, dark" で深い悲しみに、"emotional, uplifting" で感動に。', pairs: ['melodic', 'powerful', 'heartfelt', 'passionate', 'intense'] },
+      'Intense':      { mood: '張り詰めた圧力と密度。Aggressiveが外に向かうなら、Intenseは内に向かって圧縮される感じ。', tip: '"intense, fast" でスラッシュの圧迫感に。"intense, brooding" でじっとりした緊張感に。', pairs: ['aggressive', 'heavy', 'relentless', 'powerful', 'driving'] },
+      'Groovy':       { mood: '体が動くノリ感。速くなくても「乗れる」リズムの良さ。グルーヴメタルの存在理由そのもの。', tip: '"groovy, heavy riff" でグルーヴメタルの核心に。"groovy, mid-tempo" でリフが活きる速さに。', pairs: ['heavy riff', 'mid-tempo', 'driving', 'syncopation', 'powerful'] },
+      'Gritty':       { mood: 'ポリッシュされていない生々しさ・泥臭さ。「磨かれていない」のがむしろ魅力。サザン・スラッジ系に。', tip: '"gritty, raw" でプロダクションを荒削りに指定できる。"gritty, groovy" でサザンメタルの土感に。', pairs: ['raw', 'heavy', 'groovy', 'aggressive', 'southern'] },
+      'Aggressive':   { mood: '前に出る攻撃性。スラッシュ・コア系の「前のめりの怒り」を表す。BPMでなく「気迫」を指定するワード。', tip: '"aggressive, fast" でスラッシュの攻撃感に。"aggressive, heavy" でデスメタルの重い攻撃性に。', pairs: ['fast', 'heavy', 'intense', 'relentless', 'brutal'] },
+      'Chaotic':      { mood: '予測不能・混沌。マスコアのカオスな展開や、ブラックメタルの渦巻く暗さを指定できる。', tip: '"chaotic, dissonant" でマスコアの不規則感に。"chaotic, black metal" でノイジーなブラックに。', pairs: ['dissonant', 'aggressive', 'unpredictable', 'frenzied', 'intense'] },
+      'Ambient':      { mood: '音楽の前景でなく空間の充填。アトモスフェリック系で「空気の音」を作りたい時に。', tip: '"ambient, atmospheric" で広大な空間感に。"ambient, dark" で不安なドローンアンビエントに。', pairs: ['atmospheric', 'drone', 'ethereal', 'dark', 'immersive'] },
+      'A sense of speed': { mood: 'BPMだけでなく「速く聴こえる演出」をSunoに指示できる。パワーメタルやスラッシュの疾走感の核心。', tip: '単独でも使えるが "a sense of speed, gallop rhythm" で疾走感が倍増する。Sunoへの伝わりやすさが高い。', pairs: ['gallop rhythm', 'driving', 'fast', 'energetic', 'relentless'] },
+      'Dreamy':       { mood: 'リバーブとディレイが深くかかった夢幻的な音。輪郭がぼんやりして「半覚醒」の感じ。ブラックゲイズの核心。', tip: '"dreamy, shoegaze" でブラックゲイズの本質に。"dreamy, heavy" で「夢なのか現実なのか」のギャップに。', pairs: ['shoegaze', 'ethereal', 'atmospheric', 'hazy', 'reverb'] },
+      'Relentless':   { mood: '止まらない・容赦ない圧力の継続。ブルデスの高速連打にも、フューネラルドゥームの押しつぶす重さにも使える。', tip: '"relentless, blast beat" でデス・ブラック系の止まらない攻撃に。"relentless, heavy" でスラッジの重さに。', pairs: ['blast beat', 'intense', 'aggressive', 'brutal', 'unforgiving'] },
+      'Waltz':        { mood: '3/4拍子のワルツリズム。メタルに入れると退廃的な舞踏会の雰囲気になる。ゴシックメタルに最適。', tip: '"waltz, gothic" でゴシックの退廃的な舞踏に。「3/4 time」も同義として使える。', pairs: ['gothic', 'dark', 'elegant', 'melancholy', '3/4 time'] },
+      '6/8 time':     { mood: '6/8拍子の揺れる波感。バラード系で「ゆらゆら揺れる」感情の動きが出る。ケルティック系にも映える。', tip: '"6/8 time, emotional" でバラードの揺れる感情に。"6/8 time, folk" でケルティック系のフィールに。', pairs: ['waltz', 'melodic', 'emotional', 'folk', 'flowing'] },
+      'Syncopation':  { mood: '拍の裏に音を置くオフビート。聴いている人がリズムを「予測しない場所」で感じる引っ掛かり感。', tip: '"syncopated, groovy" でグルーヴメタルの体が動くリズムに。"syncopated rhythm" でSunoに明示的に指示できる。', pairs: ['groovy', 'driving', 'rhythmic', 'mid-tempo', 'funk'] },
+      'Gallop rhythm': { mood: '馬が駆けるような三連符の疾走リズム。Metallicaの「Battery」のリズムが典型例。スラッシュの疾走感の正体。', tip: '"gallop rhythm, thrash" でスラッシュメタルの疾走感の核心に。パワーメタルの英雄的な疾走にも。', pairs: ['thrash', 'fast', 'driving', 'a sense of speed', 'energetic'] },
+      'Half-time feel': { mood: 'テンポそのままでドラムが半分の速さに聴こえる。一気に曲が重くどっしりする。ブレイクダウンに最強。', tip: '"half-time feel, heavy" でブレイクダウンの重さが出る。速い曲のブリッジに入れると対比が生まれる。', pairs: ['heavy', 'breakdown', 'groove', 'powerful', 'mid-tempo'] },
+      'Double-time feel': { mood: 'テンポそのままでドラムが倍速に聴こえる感覚。ミドルテンポの曲が突然疾走し始める効果。', tip: '"double-time feel, thrash" で中盤から爆走する展開に。"double-time feel, fast" でさらに加速感を強調。', pairs: ['fast', 'driving', 'energetic', 'thrash', 'a sense of speed'] },
+      'Blast beat':   { mood: 'バスドラ・スネア・ハイハットを超高速で同時に叩く奏法。デス・ブラックメタルの「爆走感」の正体。', tip: '"blast beat, black metal" でブラックメタルの嵐のような速さに。"blast beat, death metal" でデスの猛攻に。', pairs: ['fast', 'aggressive', 'relentless', 'brutal', 'extreme'] },
+      'Polyrhythm':   { mood: '異なる拍子が同時進行する複雑なリズム。Meshuggahのプログレッシブな複雑さの核心ワード。', tip: '"polyrhythm, djent" でMeshuggah的な機械的ポリリズムに。"polyrhythm, progressive" でプログレの知的な複雑さに。', pairs: ['djent', 'progressive', 'complex', 'technical', 'odd time'] },
+      'Shuffle':      { mood: '三連符の「跳ねる」感覚。スウィングとも言う。サザンメタルやブルース系メタルの「乗れる」リズムの正体。', tip: '"shuffle rhythm, southern" でサザンメタルの土臭い跳ね感に。"shuffle, blues" でブルース系の感触に。', pairs: ['groovy', 'southern', 'blues', 'mid-tempo', 'swing'] },
+      'Slow tempo':   { mood: '60BPM以下のゆっくりさ。ドゥームの押しつぶす重さも、バラードの叙情も、このテンポが作り出す。', tip: '"slow tempo, heavy" でドゥームメタルの重さに。"slow tempo, emotional" でバラードの叙情に。シンプルに効く。', pairs: ['heavy', 'doom', 'somber', 'emotional', 'crushing'] },
+      'Mid-tempo':    { mood: '90〜130BPMの中テンポ。グルーヴとリフを最も活かせる「ちょうどいい」速さ。グルーヴメタルの定位置。', tip: '"mid-tempo, groovy" でグルーヴメタルの体が動く重さに。"mid-tempo, heavy riff" でリフが活きるテンポに。', pairs: ['groovy', 'heavy riff', 'driving', 'powerful', 'mid-paced'] },
+      'Fast tempo':   { mood: '150BPM以上の速さ。スラッシュやデスの疾走感をテンポで指定したい時に。「Uptempo」も同義。', tip: '"fast tempo, thrash" でスラッシュの爆走に。"fast, melodic" でメロデスの疾走に。単純だが効果は絶大。', pairs: ['thrash', 'aggressive', 'energetic', 'a sense of speed', 'driving'] },
+      'Driving rhythm': { mood: '前に進む推進力のあるリズム。速い遅いでなく「止まらず前進する」感覚。スラッシュ・ハードロックの基本。', tip: '"driving rhythm, fast" でスラッシュの前のめり感に。"driving, mid-tempo" でグルーヴメタルのリフ重視に。', pairs: ['energetic', 'aggressive', 'fast', 'powerful', 'relentless'] },
+      'Dissonant':    { mood: '解決しない不協和音の緊張感。「気持ち悪い・不安」な感触。マスコアやアバンギャルドメタルの核心。', tip: '"dissonant, chaotic" でマスコアの不規則な不安感に。"dissonant, atmospheric" で不安なアンビエントに。', pairs: ['chaotic', 'atonal', 'tense', 'complex', 'avant-garde'] },
+    };
+
+    function filterCards(cat, e) {
+      document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      document.querySelectorAll('.card').forEach(card => {
+        if (cat === 'all') { card.classList.remove('hidden'); return; }
+        card.classList.toggle('hidden', card.dataset.category !== cat);
+      });
+    }
+
+    function openModal(card) {
+      const name = card.querySelector('.card-name').textContent.trim();
+      const catText = card.querySelector('.card-category').textContent.trim();
+      const d = details[name];
+      if (!d) return;
+      document.getElementById('modalTitle').textContent = name;
+      const catEl = document.getElementById('modalCat');
+      catEl.textContent = catText;
+      const cls = { bright: 'cat-bright', dark: 'cat-dark', texture: 'cat-texture', rhythm: 'cat-rhythm' };
+      catEl.className = 'modal-cat ' + (cls[card.dataset.category] || '');
+      document.getElementById('modalMood').textContent = d.mood;
+      document.getElementById('modalTip').textContent = d.tip;
+      const pairsEl = document.getElementById('modalPairs');
+      pairsEl.innerHTML = '';
+      (d.pairs || []).forEach(p => {
+        const span = document.createElement('span');
+        span.className = 'pair-tag';
+        span.textContent = p;
+        pairsEl.appendChild(span);
+      });
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (!e || e.target === document.getElementById('modalOverlay')) {
+        document.getElementById('modalOverlay').classList.remove('open');
+      }
+    }
+  </script>
+</body>
+</html>

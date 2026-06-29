@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suno用メタル辞典</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #f0f0f0;
+      letter-spacing: 0.1em;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .header-line {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin: 1rem auto 0;
+    }
+
+    /* 雰囲気フィルター */
+    .filter-section {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+    }
+
+    .filter-label {
+      font-size: 0.7rem;
+      color: #666;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .filter-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tag {
+      background: #1a1a1a;
+      color: #c9a84c;
+      font-size: 0.8rem;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 0.5px solid #c9a84c55;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .filter-tag:hover,
+    .filter-tag.active {
+      background: #c9a84c;
+      color: #111;
+    }
+
+    .filter-tag.all.active {
+      background: #c0392b;
+      color: #fff;
+      border-color: #c0392b;
+    }
+
+    /* カードグリッド */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #111;
+      border: 0.5px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #444;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-ja {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #f0f0f0;
+    }
+
+    .card-en {
+      font-size: 0.7rem;
+      color: #c9a84c;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .card-divider {
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin: 8px 0 10px;
+    }
+
+    .vibe-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .vibe-tag {
+      background: #1e1e1e;
+      color: #c0392b;
+      font-size: 0.72rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      border: 0.5px solid #2e2e2e;
+    }
+
+    .suno-box {
+      background: #0d0d0d;
+      border-radius: 4px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border-left: 2px solid #c0392b;
+    }
+
+    .suno-label {
+      font-size: 0.65rem;
+      color: #555;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .suno-text {
+      font-size: 0.75rem;
+      font-family: 'Courier New', monospace;
+      color: #e0e0e0;
+      line-height: 1.5;
+    }
+
+    .band-row {
+      border-top: 0.5px solid #1e1e1e;
+      padding-top: 10px;
+    }
+
+    .band-label {
+      font-size: 0.65rem;
+      color: #555;
+      margin-bottom: 3px;
+    }
+
+    .band-names {
+      font-size: 0.8rem;
+      color: #bbb;
+    }
+
+    /* 非表示 */
+    .card.hidden {
+      display: none;
+    }
+
+    .card {
+      cursor: pointer;
+    }
+
+    /* 厨二病タグ */
+    .chuuni-section {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      border-top: 0.5px solid #2a2a2a;
+      padding-top: 1rem;
+    }
+
+    .chuuni-label {
+      font-size: 0.7rem;
+      color: #c9a84c;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .chuuni-tag {
+      background: #0d0d0d;
+      color: #c9a84c;
+      font-size: 0.8rem;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 0.5px solid #c9a84c44;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: background 0.2s, color 0.2s;
+      font-style: italic;
+    }
+
+    .chuuni-tag:hover, .chuuni-tag.active {
+      background: #c9a84c;
+      color: #0d0d0d;
+      font-style: italic;
+    }
+
+    /* モーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #111;
+      border: 0.5px solid #333;
+      border-radius: 6px;
+      padding: 1.8rem 2rem;
+      max-width: 520px;
+      width: 100%;
+      position: relative;
+    }
+
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      color: #555;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      color: #c0392b;
+    }
+
+    .modal-title-ja {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #f0f0f0;
+      margin-bottom: 2px;
+    }
+
+    .modal-title-en {
+      font-size: 0.75rem;
+      color: #c9a84c;
+      letter-spacing: 0.06em;
+      margin-bottom: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .modal-divider {
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-section-label {
+      font-size: 0.65rem;
+      color: #666;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .modal-text {
+      font-size: 0.85rem;
+      color: #ccc;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.7rem;
+      color: #333;
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes glowPulse {
+      0%   { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+      40%  { color: #e05540; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
+      100% { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+    }
+
+    .page-hero {
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1008 50%, #0a0a0a 100%);
+      border: 0.5px solid #2a1f0a;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 75% 50%, rgba(201,168,76,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .page-hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 2.5rem;
+      flex-shrink: 0;
+      max-width: 460px;
+    }
+
+    .page-hero h1 {
+      font-family: 'Metal Mania', 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      color: #c9a84c;
+      letter-spacing: 0.12em;
+      animation: glowPulse 3.5s ease-in-out infinite;
+      line-height: 1.1;
+    }
+
+    .page-hero p {
+      font-size: 0.82rem;
+      color: #5a5040;
+      margin-top: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+
+    .page-hero .header-line {
+      margin-top: 1.2rem;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .page-hero-img {
+      position: absolute;
+      right: -10px;
+      bottom: 0;
+      height: 115%;
+      width: auto;
+      max-width: 60%;
+      object-fit: contain;
+      object-position: bottom right;
+      animation: float 4s ease-in-out infinite;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 22px rgba(201,168,76,0.25));
+    }
+  </style>
+</head>
+<body>
+
+  <nav style="max-width:900px; margin:0 auto 2rem; display:flex; gap:12px;">
+    <a href="index.html" style="font-size:0.75rem; letter-spacing:0.08em; text-decoration:none; padding:5px 16px; border-radius:20px; border:0.5px solid #c9a84c55; color:#c9a84c;">ジャンル辞典</a>
+    <a href="instruments.html" style="font-size:0.75rem; letter-spacing:0.08em; text-decoration:none; padding:5px 16px; border-radius:20px; border:0.5px solid #333; color:#666;">楽器エフェクト辞典</a>
+    <a href="history.html" style="font-size:0.75rem; letter-spacing:0.08em; text-decoration:none; padding:5px 16px; border-radius:20px; border:0.5px solid #333; color:#666;">メタル史</a>
+    <a href="style.html" style="font-size:0.75rem; letter-spacing:0.08em; text-decoration:none; padding:5px 16px; border-radius:20px; border:0.5px solid #333; color:#666;">スタイルワード</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-text">
+      <h1>METAL CABINET</h1>
+      <p>Suno用メタルジャンル辞典</p>
+      <div class="header-line"></div>
+    </div>
+    <img src="images/chara-bird.png" class="page-hero-img" alt="">
+  </div>
+
+  <div class="filter-section">
+    <p class="filter-label">雰囲気で絞り込む</p>
+    <div class="filter-tags">
+      <span class="filter-tag all active" onclick="filterCards('all')">すべて</span>
+      <span class="filter-tag" onclick="filterCards('壮大')">壮大・ドラマチック</span>
+      <span class="filter-tag" onclick="filterCards('暗い')">暗い・退廃的</span>
+      <span class="filter-tag" onclick="filterCards('民族')">民族的・自然</span>
+      <span class="filter-tag" onclick="filterCards('英雄')">英雄的・疾走感</span>
+      <span class="filter-tag" onclick="filterCards('重い')">重い・激しい</span>
+      <span class="filter-tag" onclick="filterCards('複雑')">知的・複雑</span>
+      <span class="filter-tag" onclick="filterCards('機械')">機械的・現代的</span>
+      <span class="filter-tag" onclick="filterCards('空間')">空間的・幻想的</span>
+      <span class="filter-tag" onclick="filterCards('明るい')">明るい・煌びやか</span>
+    </div>
+  </div>
+
+  <div class="filter-section" style="max-width:900px; margin: 0 auto 2rem;">
+    <p class="filter-label">バンド名で逆引き</p>
+    <input
+      type="text"
+      id="bandSearch"
+      placeholder="例：Nightwish、DragonForce、bagpipes、harp..."
+      oninput="searchByBand(this.value)"
+      style="width:100%; background:#1a1a1a; border:0.5px solid #333; border-radius:20px; padding:8px 18px; color:#e0e0e0; font-size:0.85rem; outline:none;"
+    >
+    <p id="searchResult" style="font-size:0.75rem; color:#555; margin-top:6px; min-height:1rem;"></p>
+  </div>
+
+  <div class="chuuni-section">
+    <p class="chuuni-label">⚔ 厨二病タグ ⚔</p>
+    <div class="filter-tags">
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '煌めく星空')">煌めく星空</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '冥界への誘い')">冥界への誘い</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '大地の鼓動')">大地の鼓動</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '紅蓮の炎')">紅蓮の炎</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '深淵の静寂')">深淵の静寂</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '白銀の刃')">白銀の刃</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '混沌の宴')">混沌の宴</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '異界への扉')">異界への扉</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '鋼鉄の意志')">鋼鉄の意志</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '太古の呪縛')">太古の呪縛</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '情熱の血路')">情熱の血路</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '午前3時の呟き')">午前3時の呟き</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '可憐な刃')">可憐な刃</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '永遠の氷原')">永遠の氷原</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '獣の咆哮')">獣の咆哮</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '泥と鉄と汗')">泥と鉄と汗</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '数学的狂気')">数学的狂気</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '絶望の讃美歌')">絶望の讃美歌</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '聖戦の地平線')">聖戦の地平線</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '呪われた祝祭')">呪われた祝祭</span>
+    </div>
+  </div>
+
+  <div class="cards" id="cardGrid">
+
+    <div class="card" data-vibes="壮大 ドラマチック 映画的 荘厳 煌びやか" data-instruments="french horn flugelhorn trumpet harp celesta glockenspiel flute">
+      <div class="card-header">
+        <span class="card-ja">シンフォニックメタル</span>
+        <span class="card-en">Symphonic Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">壮大</span>
+        <span class="vibe-tag">ドラマチック</span>
+        <span class="vibe-tag">映画的</span>
+        <span class="vibe-tag">荘厳</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">symphonic metal, orchestral, epic, cinematic, operatic</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Nightwish, Epica, Sonata Arctica, Twilight Force</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="英雄 疾走 ポジティブ ファンタジー 明るい 煌びやか 開放感" data-instruments="french horn trumpet double drums">
+      <div class="card-header">
+        <span class="card-ja">パワーメタル</span>
+        <span class="card-en">Power Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">英雄的</span>
+        <span class="vibe-tag">疾走感</span>
+        <span class="vibe-tag">ポジティブ</span>
+        <span class="vibe-tag">ファンタジー</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">power metal, epic, fast, heroic, anthem</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">DragonForce, Helloween, Beast in Black, Heavenly, Angra</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="民族 自然 祝祭 冒険 明るい 開放感" data-instruments="bagpipes harp flute shakuhachi shamisen shinobue koto taiko tabla darbuka ney">
+      <div class="card-header">
+        <span class="card-ja">フォークメタル</span>
+        <span class="card-en">Folk / Celtic Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">民族的</span>
+        <span class="vibe-tag">自然</span>
+        <span class="vibe-tag">祝祭的</span>
+        <span class="vibe-tag">冒険</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">folk metal, celtic metal, pagan, acoustic, traditional</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Eluveitie, Arkona, Ensiferum</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="複雑 知的 実験 映画的" data-instruments="flute marimba saxophone double drums">
+      <div class="card-header">
+        <span class="card-ja">プログレッシブメタル</span>
+        <span class="card-en">Progressive Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">知的</span>
+        <span class="vibe-tag">複雑</span>
+        <span class="vibe-tag">実験的</span>
+        <span class="vibe-tag">緊張感</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">progressive metal, technical, complex, atmospheric, odd time signature</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Dream Theater, Tool, Opeth, Angra</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="暗い 退廃 ロマンチック 憂鬱" data-instruments="harpsichord celesta harp glockenspiel">
+      <div class="card-header">
+        <span class="card-ja">ゴシックメタル</span>
+        <span class="card-en">Gothic Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">暗い</span>
+        <span class="vibe-tag">退廃的</span>
+        <span class="vibe-tag">ロマンチック</span>
+        <span class="vibe-tag">憂鬱</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">gothic metal, dark, romantic, melancholic, atmospheric</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Type O Negative, Paradise Lost, Lacuna Coil</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="爆走 攻撃 疾走 生々しい" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">スピードメタル</span>
+        <span class="card-en">Speed Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">爆走</span>
+        <span class="vibe-tag">攻撃的</span>
+        <span class="vibe-tag">疾走感</span>
+        <span class="vibe-tag">生々しい</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">speed metal, aggressive, raw, fast, energetic</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Judas Priest, Motörhead, Accept, インペリテリ</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="冷たい 邪悪 荘厳 原始的 暗い" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ブラックメタル</span>
+        <span class="card-en">Black Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">冷たい</span>
+        <span class="vibe-tag">邪悪</span>
+        <span class="vibe-tag">荘厳</span>
+        <span class="vibe-tag">原始的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">black metal, cold, raw, atmospheric, dark, evil</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Mayhem, Emperor, Dimmu Borgir, Burzum</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="重い 暗黒 激烈 brutal 暗い" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">デスメタル</span>
+        <span class="card-en">Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">暗黒</span>
+        <span class="vibe-tag">激烈</span>
+        <span class="vibe-tag">重い</span>
+        <span class="vibe-tag">混沌</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">death metal, brutal, heavy, dark, growl, blast beat</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Death, Cannibal Corpse, Morbid Angel, Opeth</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="激しい 現代的 エモーショナル 重い 英雄" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">メタルコア</span>
+        <span class="card-en">Metalcore</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">激しい</span>
+        <span class="vibe-tag">現代的</span>
+        <span class="vibe-tag">エモーショナル</span>
+        <span class="vibe-tag">重い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">metalcore, breakdown, heavy, melodic, screamo</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Avenged Sevenfold（初期）, Killswitch Engage, Architects</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="遅い 重い 絶望 孤独 暗い 退廃" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ドゥームメタル</span>
+        <span class="card-en">Doom Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">遅い</span>
+        <span class="vibe-tag">重い</span>
+        <span class="vibe-tag">絶望</span>
+        <span class="vibe-tag">孤独</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">doom metal, slow, heavy, melancholic, dark, depressive</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Black Sabbath, Candlemass, My Dying Bride, Paradise Lost</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="爆走 攻撃 リフ 激しい" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">スラッシュメタル</span>
+        <span class="card-en">Thrash Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">爆走</span>
+        <span class="vibe-tag">攻撃的</span>
+        <span class="vibe-tag">リフ主体</span>
+        <span class="vibe-tag">激しい</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">thrash metal, aggressive, riff, fast, intense</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Metallica, Slayer, Megadeth, Anthrax</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="王道 正統派 重い 英雄" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ヘヴィメタル</span>
+        <span class="card-en">Heavy Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">王道</span>
+        <span class="vibe-tag">正統派</span>
+        <span class="vibe-tag">力強い</span>
+        <span class="vibe-tag">熱い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">heavy metal, classic, powerful, hard rock, anthem</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Black Sabbath, Iron Maiden, Judas Priest, Avenged Sevenfold</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="機械的 冷たい ノイジー 暗い 未来的" data-instruments="saxophone">
+      <div class="card-header">
+        <span class="card-ja">インダストリアルメタル</span>
+        <span class="card-en">Industrial Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">機械的</span>
+        <span class="vibe-tag">冷たい</span>
+        <span class="vibe-tag">ノイジー</span>
+        <span class="vibe-tag">未来的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">industrial metal, mechanical, noise, cold, electronic, distorted</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Nine Inch Nails, Rammstein, Ministry, Fear Factory</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="クラシック 技巧 疾走 荘厳 英雄 煌びやか 明るい" data-instruments="harpsichord celesta harp flute french horn">
+      <div class="card-header">
+        <span class="card-ja">ネオクラシカルメタル</span>
+        <span class="card-en">Neo-Classical Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">クラシック</span>
+        <span class="vibe-tag">超絶技巧</span>
+        <span class="vibe-tag">荘厳</span>
+        <span class="vibe-tag">疾走感</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">neoclassical metal, classical, virtuoso, fast, orchestral guitar</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Impellitteri, Yngwie Malmsteen, Symphony X</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="北欧 神話 民族 冒険 荘厳 暗い" data-instruments="bagpipes flute">
+      <div class="card-header">
+        <span class="card-ja">ヴァイキングメタル</span>
+        <span class="card-en">Viking Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">北欧神話</span>
+        <span class="vibe-tag">荘厳</span>
+        <span class="vibe-tag">冒険</span>
+        <span class="vibe-tag">民族的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">viking metal, norse, pagan, epic, folk, atmospheric</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Amon Amarth, Enslaved, Bathory, Månegarm</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="ラップ 現代的 激しい グルーヴ" data-instruments="trumpet saxophone">
+      <div class="card-header">
+        <span class="card-ja">ニューメタル</span>
+        <span class="card-en">Nu Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">ラップ×メタル</span>
+        <span class="vibe-tag">グルーヴ</span>
+        <span class="vibe-tag">激しい</span>
+        <span class="vibe-tag">現代的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">nu metal, rap metal, groove, heavy, alternative metal</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Linkin Park, Korn, System of a Down, Limp Bizkit</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="キラキラ ポップ 派手 80年代 明るい 煌びやか 開放感" data-instruments="trumpet">
+      <div class="card-header">
+        <span class="card-ja">グラムメタル</span>
+        <span class="card-en">Glam Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">キラキラ</span>
+        <span class="vibe-tag">派手</span>
+        <span class="vibe-tag">ポップ寄り</span>
+        <span class="vibe-tag">80年代</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">glam metal, hair metal, 80s, catchy, pop metal, hard rock</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Mötley Crüe, Poison, Bon Jovi, Def Leppard</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="重い 遅い ドロドロ 汚い 暗い 絶望" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">スラッジメタル</span>
+        <span class="card-en">Sludge Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">ドロドロ</span>
+        <span class="vibe-tag">汚い音</span>
+        <span class="vibe-tag">重い</span>
+        <span class="vibe-tag">絶望</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">sludge metal, slow, heavy, dirty, distorted, oppressive</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Mastodon, Eyehategod, Down, Crowbar</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="サイケ 重い ふわふわ 60年代 遅い" data-instruments="marimba woodblock steel pan">
+      <div class="card-header">
+        <span class="card-ja">ストーナーメタル</span>
+        <span class="card-en">Stoner Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">サイケ</span>
+        <span class="vibe-tag">ふわふわ重い</span>
+        <span class="vibe-tag">反復的</span>
+        <span class="vibe-tag">トリップ感</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">stoner metal, psychedelic, heavy, repetitive, fuzz, desert rock</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Sleep, Electric Wizard, Kyuss, Queens of the Stone Age</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="重い 暗黒 激烈 暗い 激しい" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">デスコア</span>
+        <span class="card-en">Deathcore</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">超ヘヴィ</span>
+        <span class="vibe-tag">暗黒</span>
+        <span class="vibe-tag">激烈</span>
+        <span class="vibe-tag">ブレイクダウン</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">deathcore, brutal, breakdown, heavy, dark, djent</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Suicide Silence, Whitechapel, Carnifex, Acacia Strain</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="空間的 映画的 複雑 静寂 実験 暗い" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ポストメタル</span>
+        <span class="card-en">Post-Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">空間的</span>
+        <span class="vibe-tag">映画的</span>
+        <span class="vibe-tag">静寂と爆発</span>
+        <span class="vibe-tag">長い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">post-metal, atmospheric, cinematic, dynamic, slow build, instrumental</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Isis, Neurosis, Cult of Luna, Russian Circles</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="機械的 複雑 変拍子 重い 現代的" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ジェント</span>
+        <span class="card-en">Djent</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">機械的</span>
+        <span class="vibe-tag">変拍子</span>
+        <span class="vibe-tag">重い</span>
+        <span class="vibe-tag">現代的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">djent, polyrhythmic, heavy, technical, modern metal, progressive</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Meshuggah, Periphery, Animals as Leaders, Tesseract</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="夢幻 暗い 冷たい 幻想的 空間的" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ブラックゲイズ</span>
+        <span class="card-en">Blackgaze</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">夢幻的</span>
+        <span class="vibe-tag">冷たい</span>
+        <span class="vibe-tag">空間的</span>
+        <span class="vibe-tag">儚い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">blackgaze, shoegaze, atmospheric black metal, dreamy, dark, ambient</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Deafheaven, Alcest, Lantlôs, Bosse-de-Nage</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="メロディ 暗い 疾走 英雄 激しい" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">メロディックデスメタル</span>
+        <span class="card-en">Melodic Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">メロディアス</span>
+        <span class="vibe-tag">疾走感</span>
+        <span class="vibe-tag">暗い</span>
+        <span class="vibe-tag">叙情的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">melodic death metal, melodic, dark, fast, aggressive, lead guitar</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">In Flames, At the Gates, Dark Tranquillity, Children of Bodom</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="機械的 変拍子 複雑 重い 実験" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">サール / Thall</span>
+        <span class="card-en">Thall</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">超変拍子</span>
+        <span class="vibe-tag">暗黒グルーヴ</span>
+        <span class="vibe-tag">重い</span>
+        <span class="vibe-tag">マニアック</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">thall, djent, polyrhythmic, dark, heavy, dissonant, progressive</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Vildhjarta, Humanity's Last Breath, Thy Art Is Murder</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="重い 儚い 霊的 遅い 暗い 絶望" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ドゥームデスメタル</span>
+        <span class="card-en">Doom/Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">重い</span>
+        <span class="vibe-tag">儚い</span>
+        <span class="vibe-tag">霊的</span>
+        <span class="vibe-tag">絶望</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">doom death metal, slow, heavy, melancholic, growl, dark, ethereal</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">My Dying Bride, Anathema, Paradise Lost, Evoken</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="爆速 カオス 極端 激しい 暗黒" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ゴアグラインド</span>
+        <span class="card-en">Goregrind</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">爆速</span>
+        <span class="vibe-tag">カオス</span>
+        <span class="vibe-tag">極端</span>
+        <span class="vibe-tag">容赦なし</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">goregrind, grindcore, brutal, fast, chaotic, extreme metal</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Carcass, Napalm Death, Repulsion, Cattle Decapitation</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="前衛 実験 予測不能 複雑 奇妙" data-instruments="trumpet flugelhorn harpsichord marimba glockenspiel celesta saxophone tabla darbuka woodblock steel pan ney">
+      <div class="card-header">
+        <span class="card-ja">アヴァンギャルドメタル</span>
+        <span class="card-en">Avant-garde Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">前衛的</span>
+        <span class="vibe-tag">実験的</span>
+        <span class="vibe-tag">予測不能</span>
+        <span class="vibe-tag">奇妙</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">avant-garde metal, experimental, unconventional, complex, jazz, dissonant</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Mr. Bungle, Arcturus, Sigh, Diablo Swing Orchestra</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="爆走 攻撃 パンク 激しい 生々しい" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">クロスオーバースラッシュ</span>
+        <span class="card-en">Crossover Thrash</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">パンク×メタル</span>
+        <span class="vibe-tag">爆走</span>
+        <span class="vibe-tag">攻撃的</span>
+        <span class="vibe-tag">生々しい</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">crossover thrash, punk metal, hardcore, fast, raw, aggressive</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">D.R.I., Municipal Waste, Suicidal Tendencies, Excel</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="荘厳 壮大 冷たい 暗い ドラマチック 映画的" data-instruments="french horn trumpet harp">
+      <div class="card-header">
+        <span class="card-ja">シンフォニックブラックメタル</span>
+        <span class="card-en">Symphonic Black Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">荘厳</span>
+        <span class="vibe-tag">壮大</span>
+        <span class="vibe-tag">冷たい</span>
+        <span class="vibe-tag">ドラマチック</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">symphonic black metal, orchestral, dark, epic, cold, cinematic</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Dimmu Borgir, Cradle of Filth, Emperor, Carach Angren</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="民族 冒険 明るい 祝祭 開放感" data-instruments="bagpipes flute harp">
+      <div class="card-header">
+        <span class="card-ja">ケルティックメタル</span>
+        <span class="card-en">Celtic Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">民族</span>
+        <span class="vibe-tag">冒険</span>
+        <span class="vibe-tag">祝祭</span>
+        <span class="vibe-tag">明るい</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">celtic metal, bagpipes, folk metal, irish, epic, traditional</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Eluveitie, Cruachan, Primordial, Waylander</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="民族 情熱 疾走 明るい 煌びやか" data-instruments="flute ney shakuhachi">
+      <div class="card-header">
+        <span class="card-ja">フラメンコメタル</span>
+        <span class="card-en">Flamenco Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">情熱</span>
+        <span class="vibe-tag">民族</span>
+        <span class="vibe-tag">疾走</span>
+        <span class="vibe-tag">艶やか</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">flamenco metal, spanish guitar, latin metal, passionate, folk metal</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Mägo de Oz, Stravaganzza, Diabulus in Musica</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="王道 明るい 開放感 英雄 煌びやか" data-instruments="trumpet">
+      <div class="card-header">
+        <span class="card-ja">ハードロック</span>
+        <span class="card-en">Hard Rock</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">王道</span>
+        <span class="vibe-tag">開放感</span>
+        <span class="vibe-tag">明るい</span>
+        <span class="vibe-tag">疾走</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">hard rock, classic rock, guitar-driven, energetic, anthemic</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">AC/DC, Guns N' Roses, Deep Purple, Scorpions, Van Halen</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="重い グルーヴ 疾走 攻撃 英雄" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">グルーヴメタル</span>
+        <span class="card-en">Groove Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">グルーヴ</span>
+        <span class="vibe-tag">重い</span>
+        <span class="vibe-tag">攻撃</span>
+        <span class="vibe-tag">疾走</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">groove metal, heavy riff, mid-tempo, aggressive, powerful</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Pantera, Sepultura, Lamb of God, Machine Head</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="実験 複雑 エモーショナル 暗い 空間的" data-instruments="saxophone">
+      <div class="card-header">
+        <span class="card-ja">オルタナティブメタル</span>
+        <span class="card-en">Alternative Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">実験</span>
+        <span class="vibe-tag">エモーショナル</span>
+        <span class="vibe-tag">複雑</span>
+        <span class="vibe-tag">空間的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">alternative metal, heavy, experimental, emotional, atmospheric</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Tool, Alice in Chains, A Perfect Circle, Soundgarden</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="ロマンチック 映画的 儚い 壮大 煌びやか" data-instruments="harp celesta flute french horn">
+      <div class="card-header">
+        <span class="card-ja">メタルバラード</span>
+        <span class="card-en">Metal Ballad</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">ロマンチック</span>
+        <span class="vibe-tag">映画的</span>
+        <span class="vibe-tag">儚い</span>
+        <span class="vibe-tag">壮大</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">metal ballad, power ballad, emotional, epic, piano, slow</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Helloween, Scorpions, Nightwish, Whitesnake, Skid Row</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="冷たい 暗い 疾走 メロディ 哀愁" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">メロディックブラックメタル</span>
+        <span class="card-en">Melodic Black Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">冷たい</span>
+        <span class="vibe-tag">哀愁</span>
+        <span class="vibe-tag">疾走</span>
+        <span class="vibe-tag">暗い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">melodic black metal, cold, melodic, dark, tremolo, epic</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Dissection, Watain, Mgła, Sacramentum</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="空間的 幻想的 孤独 自然 霊的" data-instruments="flute shakuhachi">
+      <div class="card-header">
+        <span class="card-ja">アトモスフェリックブラックメタル</span>
+        <span class="card-en">Atmospheric Black Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">空間的</span>
+        <span class="vibe-tag">孤独</span>
+        <span class="vibe-tag">自然</span>
+        <span class="vibe-tag">霊的</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">atmospheric black metal, ambient, vast, nature, cold, immersive</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Wolves in the Throne Room, Agalloch, Panopticon, Batushka</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="複雑 暗い 映画的 実験 激しい" data-instruments="double drums flute">
+      <div class="card-header">
+        <span class="card-ja">プログレッシブデスメタル</span>
+        <span class="card-en">Progressive Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">複雑</span>
+        <span class="vibe-tag">映画的</span>
+        <span class="vibe-tag">実験</span>
+        <span class="vibe-tag">暗い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">progressive death metal, technical, atmospheric, heavy, complex</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Opeth, Gojira, Akercocke, Be'lakor</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="激烈 複雑 変拍子 爆走 カオス" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">テクニカルデスメタル</span>
+        <span class="card-en">Technical Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">激烈</span>
+        <span class="vibe-tag">複雑</span>
+        <span class="vibe-tag">変拍子</span>
+        <span class="vibe-tag">爆走</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">technical death metal, brutal, technical, complex, fast, precise</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Necrophagist, Obscura, Spawn of Possession, Dying Fetus</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="重い 暗黒 激烈 カオス brutal" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ブルータルデスメタル</span>
+        <span class="card-en">Brutal Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">暗黒</span>
+        <span class="vibe-tag">激烈</span>
+        <span class="vibe-tag">カオス</span>
+        <span class="vibe-tag">爆速</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">brutal death metal, heavy, fast, aggressive, blast beats, low tuning</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Suffocation, Dying Fetus, Cryptopsy, Devourment</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="絶望 遅い 暗い 孤独 重い" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">フューネラルドゥーム</span>
+        <span class="card-en">Funeral Doom</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">絶望</span>
+        <span class="vibe-tag">遅い</span>
+        <span class="vibe-tag">孤独</span>
+        <span class="vibe-tag">重い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">funeral doom, ultra slow, heavy, depressive, atmospheric, dark</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Mournful Congregation, Evoken, Ahab, Shape of Despair</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="民族 霊的 北欧 自然 暗い" data-instruments="flute bagpipes shakuhachi">
+      <div class="card-header">
+        <span class="card-ja">ペイガンメタル</span>
+        <span class="card-en">Pagan Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">霊的</span>
+        <span class="vibe-tag">民族</span>
+        <span class="vibe-tag">自然</span>
+        <span class="vibe-tag">暗い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">pagan metal, folk, nature, shamanic, ancient, ritualistic</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Moonsorrow, Heidevolk, Arkona, Månegarm</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="壮大 暗い 映画的 激しい ドラマチック" data-instruments="french horn trumpet harp">
+      <div class="card-header">
+        <span class="card-ja">シンフォニックデスメタル</span>
+        <span class="card-en">Symphonic Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">壮大</span>
+        <span class="vibe-tag">映画的</span>
+        <span class="vibe-tag">暗い</span>
+        <span class="vibe-tag">激しい</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">symphonic death metal, orchestral, epic, dark, heavy, cinematic</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Septicflesh, Fleshgod Apocalypse, Therion, Be'lakor</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="爆走 攻撃 激しい 疾走 重い" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">デスラッシュ</span>
+        <span class="card-en">Death / Thrash Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">爆走</span>
+        <span class="vibe-tag">攻撃</span>
+        <span class="vibe-tag">疾走</span>
+        <span class="vibe-tag">重い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">death thrash metal, aggressive, fast, heavy riff, brutal, intense</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Sepultura（中期）, Possessed, Kreator, Sodom</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="エモーショナル 疾走 明るい 激しい キャッチー" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">メロディックメタルコア</span>
+        <span class="card-en">Melodic Metalcore</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">エモーショナル</span>
+        <span class="vibe-tag">疾走</span>
+        <span class="vibe-tag">明るい</span>
+        <span class="vibe-tag">激しい</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">melodic metalcore, melodic, heavy, emotional, breakdown, clean chorus</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Parkway Drive, Killswitch Engage, As I Lay Dying, Architects</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="カオス 変拍子 複雑 爆走 実験" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">マスコア</span>
+        <span class="card-en">Mathcore</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">カオス</span>
+        <span class="vibe-tag">変拍子</span>
+        <span class="vibe-tag">複雑</span>
+        <span class="vibe-tag">実験</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">mathcore, chaotic, technical, dissonant, complex, aggressive</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">The Dillinger Escape Plan, Converge, Botch, Car Bomb</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="暗黒 邪悪 冷たい 激烈 カオス" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">ブラックンドデスメタル</span>
+        <span class="card-en">Blackened Death Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">暗黒</span>
+        <span class="vibe-tag">邪悪</span>
+        <span class="vibe-tag">冷たい</span>
+        <span class="vibe-tag">激烈</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">blackened death metal, extreme, dark, brutal, cold, blasphemous</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Behemoth, Belphegor, Akercocke, Angelcorpse</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="泥臭い グルーヴ 土着 重い 開放感" data-instruments="double drums">
+      <div class="card-header">
+        <span class="card-ja">サザンメタル</span>
+        <span class="card-en">Southern Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">泥臭い</span>
+        <span class="vibe-tag">グルーヴ</span>
+        <span class="vibe-tag">土着</span>
+        <span class="vibe-tag">重い</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">southern metal, sludge, groove, americana, heavy blues, swamp</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Down, Crowbar, Eyehategod, Corrosion of Conformity</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="複雑 暗い 激烈 実験 壮大" data-instruments="double drums flute">
+      <div class="card-header">
+        <span class="card-ja">エクストリームプログメタル</span>
+        <span class="card-en">Extreme Progressive Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">複雑</span>
+        <span class="vibe-tag">激烈</span>
+        <span class="vibe-tag">実験</span>
+        <span class="vibe-tag">壮大</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">extreme progressive metal, technical, complex, brutal, avant-garde</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">Meshuggah, Obscura, The Ocean, Deathspell Omega</p>
+      </div>
+    </div>
+
+    <div class="card" data-vibes="可愛い 明るい 煌びやか 疾走 個性派" data-instruments="celesta glockenspiel music box">
+      <div class="card-header">
+        <span class="card-ja">カワイイメタル</span>
+        <span class="card-en">Kawaii Metal</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="vibe-tags">
+        <span class="vibe-tag">可愛い</span>
+        <span class="vibe-tag">明るい</span>
+        <span class="vibe-tag">煌びやか</span>
+        <span class="vibe-tag">個性派</span>
+      </div>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">kawaii metal, j-pop metal, cute, heavy, energetic, japanese</p>
+      </div>
+      <div class="band-row">
+        <p class="band-label">代表バンド</p>
+        <p class="band-names">BABYMETAL, Destrose, Lovebites, Band-Maid</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <p class="modal-title-ja" id="modalTitleJa"></p>
+      <p class="modal-title-en" id="modalTitleEn"></p>
+      <div class="modal-divider"></div>
+      <p class="modal-section-label">音の特徴</p>
+      <p class="modal-text" id="modalSound"></p>
+      <p class="modal-section-label">似ジャンルとの違い</p>
+      <p class="modal-text" id="modalCompare"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>METAL CABINET — アトリエひす鳥</p>
+  </footer>
+
+  <script>
+    const filterMap = {
+      '壮大': ['壮大', 'ドラマチック', '映画的', '荘厳'],
+      '暗い': ['暗い', '退廃', 'ロマンチック', '憂鬱', '冷たい', '邪悪', '絶望'],
+      '民族': ['民族', '自然', '祝祭', '冒険', '北欧', '神話'],
+      '英雄': ['英雄', '疾走', 'ポジティブ', 'ファンタジー', 'メロディ'],
+      '重い': ['重い', '激烈', '爆走', '攻撃', '激しい', 'カオス', 'パンク', '爆速'],
+      '複雑': ['複雑', '知的', '実験', '変拍子', '前衛', '奇妙'],
+      '機械': ['機械的', '現代的', '未来的', 'グルーヴ', 'ラップ', 'ノイジー'],
+      '空間': ['空間的', '夢幻', 'サイケ', '儚い', '霊的', '幻想的'],
+      '明るい': ['明るい', '煌びやか', 'クラシック', 'キラキラ', '開放感'],
+    };
+
+    const details = {
+      'シンフォニックメタル': {
+        sound: 'オーケストラとヘヴィギターが融合。女性ボーカルがオペラ調なことが多い。キーボードが曲の核心を担い、映画のサントラのような壮大さがある。',
+        compare: 'パワーメタルより重厚でクラシック寄り。ゴシックメタルより明るく壮大。シンフォニックブラックは同じオーケストラ要素でも暗く冷たい雰囲気。'
+      },
+      'パワーメタル': {
+        sound: '高音クリーンボーカルが特徴的。ギターは速くてメロディアス。キーボードが英雄感を演出する。とにかく前向きでスカッとする。',
+        compare: 'スピードメタルの進化版で、歌メロとドラマ性を加えたもの。シンフォニックメタルよりシンプルで軽快。ヘヴィメタルより速くてファンタジー色が強い。'
+      },
+      'フォークメタル': {
+        sound: 'バグパイプ・フィドル・アコーディオンなどの民族楽器とヘヴィギターが共存。祝祭的でエネルギッシュ。ケルティックは英アイルランド風、フラメンコはスペインギター風。',
+        compare: 'ヴァイキングメタルは北欧神話テーマでより暗くブラックメタル寄り。フォークは民族音楽の明るさを残す。'
+      },
+      'プログレッシブメタル': {
+        sound: '変拍子（7/8拍子など変則リズム）、長い曲、テクニカルなギター。1曲の中で何度も展開が変わり、聴くたびに発見がある。',
+        compare: 'DjentはProgの派生で機械的なリズムが特徴。ThallはDjentのさらにマニアック版。プログレロックよりヘヴィ。'
+      },
+      'ゴシックメタル': {
+        sound: '重いギターリフと美しいボーカルのコントラストが核心。ピアノやストリングスが加わることも多い。「美しいのに暗い」雰囲気。',
+        compare: 'シンフォニックメタルより暗くロマンチック。ドゥームメタルより聴きやすくポップ寄り。ブラックメタルより攻撃性が低く叙情的。'
+      },
+      'スピードメタル': {
+        sound: '速くて荒いギターリフ、攻撃的なボーカル。生々しい録音が多く、パワーメタルより洗練されていない分エネルギーがある。',
+        compare: 'パワーメタルの元祖。パワーより歌メロが少なく攻撃的。スラッシュメタルと近いが、スラッシュほどリフ主体ではなく速さとメロディのバランスがある。'
+      },
+      'ブラックメタル': {
+        sound: 'シャリシャリとした高域ギター、シャウト系ボーカル、生々しい録音が特徴。意図的に粗い音質のものが多い。',
+        compare: 'デスメタルより冷たく邪悪。シンフォニックブラックはオーケストラを加えた派生。ブラックゲイズはシューゲイザーと融合した夢幻的な派生。'
+      },
+      'デスメタル': {
+        sound: '低音グロウル（うなり声）ボーカル、超高速ドラム（ブラストビート）、重く刻むリフ。暗黒と混沌の極致。',
+        compare: 'ブラックメタルより重くどろどろ。メロデス（メロディックデスメタル）はメロディを加えた聴きやすい派生。デスコアはブレイクダウンを加えた現代的派生。'
+      },
+      'メタルコア': {
+        sound: 'ブレイクダウン（一瞬超ヘヴィになるパート）が最大の特徴。クリーンボーカルとシャウトが交互に出てくることが多い。',
+        compare: 'デスコアより歌メロが多くポップ寄り。デスメタルより現代的。ハードコアパンクとメタルの中間にある。'
+      },
+      'ドゥームメタル': {
+        sound: 'とにかく遅い。重く引きずるようなリフが延々と続く。時間の流れが変わるような感覚。絶望や孤独を音で表現する。',
+        compare: 'スラッジメタルより音がクリーン。ドゥームデスはデスメタルの重さを融合した派生。ゴシックメタルと雰囲気が近い部分もある。'
+      },
+      'スラッシュメタル': {
+        sound: '速いダウンピッキングのリフが核心。アグレッシブなボーカル、タイトなドラム。ライブ感と疾走感が魅力。',
+        compare: 'スピードメタルより歌メロが少なくリフ主体。デスメタルほど暗黒ではなく、攻撃性とキャッチーさのバランスがある。クロスオーバーはパンク色を加えた派生。'
+      },
+      'ヘヴィメタル': {
+        sound: 'メタルの原点。強力なギターリフ、力強いボーカル、わかりやすい曲構成。すべてのメタルの土台となるジャンル。',
+        compare: '他のすべてのメタルサブジャンルの親。パワーメタルはよりファンタジー的・高速化したもの。スラッシュはより攻撃的にしたもの。'
+      },
+      'インダストリアルメタル': {
+        sound: '機械音・ノイズ・電子音がメタルに組み込まれる。冷たく機械的な世界観。打ち込みドラムやサンプリングを使うことも多い。',
+        compare: 'ニューメタルより暗く工業的。エレクトロニカに近い側面もある。Rammsteinは歌詞がドイツ語で独特の世界観を持つ。'
+      },
+      'ネオクラシカルメタル': {
+        sound: 'バッハやパガニーニのようなクラシック技法をギターで表現。超絶技巧の速弾きとオーケストラ的なアレンジが特徴。',
+        compare: 'シンフォニックメタルよりギターの技巧に焦点が当たる。プログレッシブメタルと重なる部分もある。インペリテリやYngwieはこのジャンルの代表格。'
+      },
+      'ヴァイキングメタル': {
+        sound: '北欧神話・ルーン文字・ヴァイキングの世界観。フォーク楽器とブラックメタルの荒々しさを組み合わせる。合唱や叙事詩的な構成も多い。',
+        compare: 'フォークメタルより暗くブラックメタル寄り。ペイガンメタルと呼ばれることもある。Amon Amarathはメロデス要素も強い。'
+      },
+      'ニューメタル': {
+        sound: 'ラップとメタルの融合。グルーヴ感のある重いリフ、ターンテーブル、叫びとラップが交互に出てくる。2000年代を象徴するサウンド。',
+        compare: 'メタルコアよりラップ・ヒップホップ色が強い。スラッシュやパワーメタルとは世界観がまったく異なる。'
+      },
+      'グラムメタル': {
+        sound: 'キャッチーなサビ、派手なギターソロ、ポップな歌メロ。80年代のLAシーンが発祥。見た目（派手な衣装・長髪）も重要な要素。',
+        compare: 'ヘヴィメタルよりポップ寄り。パワーメタルと近いが、ファンタジー色はなくよりロック寄り。今聴くと懐かしいレトロ感がある。'
+      },
+      'スラッジメタル': {
+        sound: 'ドゥームの遅さとハードコアパンクの攻撃性を合わせた、どろどろした音。意図的に汚く歪んだギターサウンドが特徴。',
+        compare: 'ドゥームメタルより攻撃的で汚い音。ストーナーメタルとは兄弟関係にある。'
+      },
+      'ストーナーメタル': {
+        sound: 'ファズ（ぼわぼわした歪み）を使った重いギター、反復するリフ、サイケデリックな感覚。60〜70年代のロックへのオマージュもある。',
+        compare: 'スラッジより攻撃性が低くサイケ寄り。ドゥームより雰囲気が浮遊している。Kyussはこのジャンルの原点的存在。'
+      },
+      'デスコア': {
+        sound: 'デスメタルの暗黒さとメタルコアのブレイクダウンを合体。超ヘヴィなブレイクダウンと高速ブラストビートが交互に来る。',
+        compare: 'デスメタルより現代的でブレイクダウンがある。メタルコアより暗く極端。グロウルが中心でクリーンボーカルは少ない。'
+      },
+      'ポストメタル': {
+        sound: '長い尺の曲（10分以上も多い）。静寂から爆発的な音への「ダイナミクス」が核心。インストゥルメンタルが多く映画的。',
+        compare: 'プログレッシブメタルよりテクニカルさより雰囲気重視。ポストロックにヘヴィさを加えたもの。'
+      },
+      'ジェント': {
+        sound: '7弦・8弦ギターの低弦を使った「ジュン！」という独特のリフ音が名前の由来。ポリリズム（複数のリズムが同時進行）が特徴。',
+        compare: 'プログレッシブメタルの現代的派生。Thallはジェントのさらにダークで変拍子が極端なもの。Meshuggahがこのジャンルの元祖。'
+      },
+      'ブラックゲイズ': {
+        sound: 'ブラックメタルの荒々しさとシューゲイザーの夢幻的なリバーブが融合。霞がかかったような音の壁と美しいメロディが共存。',
+        compare: 'ブラックメタルより攻撃性が低く叙情的。ポストメタルと雰囲気が近い部分もある。Deafheavenはこのジャンルを一般に広めた。'
+      },
+      'メロディックデスメタル': {
+        sound: 'デスメタルの攻撃性にメロディアスなギターリードを組み合わせる。グロウルとクリーンボーカルが混在することも多い。スウェーデン発祥。',
+        compare: 'デスメタルより聴きやすくメロディアス。パワーメタルより暗く攻撃的。Children of Bodomはネオクラシカル要素も持つ。'
+      },
+      'サール / Thall': {
+        sound: 'ジェントのさらに極端な変拍子と暗黒グルーヴ。Vildhjartaのメンバーが使い始めたスラング。「重さと不気味さ」が最大の特徴。',
+        compare: 'ジェントより暗く変拍子が極端。デスコアと組み合わさることも多い。非常にマニアックなジャンルで、知っているだけでメタル通と言える。'
+      },
+      'ドゥームデスメタル': {
+        sound: 'ドゥームの遅さとデスメタルの暗黒を融合。グロウルボーカル、重く引きずるリフ、霊的で神秘的な雰囲気が共存する。',
+        compare: 'ドゥームメタルより暗くデスメタル寄り。ゴシックメタルと近い雰囲気を持つものも多い。My Dying Brideは美しさと絶望を両立する。'
+      },
+      'ゴアグラインド': {
+        sound: '極端に速いブラストビート、グロウルを超えたガーグル（喉の奥からのノイズ）ボーカル、カオスなギター。曲が1〜2分で終わることも多い。',
+        compare: 'デスメタルより短くカオティック。グラインドコアはその親ジャンル。好みが分かれる非常に極端なジャンル。'
+      },
+      'アヴァンギャルドメタル': {
+        sound: 'ジャズ・クラシック・民族音楽・電子音楽など何でも取り込む。予測不能な展開が特徴。「これもメタルなの？」と驚く音が多い。',
+        compare: 'プログレッシブメタルより自由で実験的。ジャンルの定義が難しく、各バンドが独自の世界を持つ。Mr. Bungleは特に有名。'
+      },
+      'クロスオーバースラッシュ': {
+        sound: 'スラッシュメタルのリフにハードコアパンクの短さと怒りを組み合わせる。曲が1〜2分で終わるものも多く、エネルギーの塊。',
+        compare: 'スラッシュメタルよりパンク色が強く短い。メタルコアとは世代が違い、よりアナログでライブ感がある。'
+      },
+      'シンフォニックブラックメタル': {
+        sound: 'ブラックメタルの邪悪さとオーケストラの壮大さが融合。荘厳で映画的な悪の美学。Dimmu Borgirはフルオーケストラと共演したことも。',
+        compare: 'シンフォニックメタルと似ているが、こちらはブラックメタルの攻撃性と邪悪さが核心。ブラックメタルよりオーケストラ要素が強い。'
+      },
+      'ケルティックメタル': {
+        sound: 'バグパイプ・ティン・ホイッスル・フィドルがメタルのギターと共存。祝祭的で生命力あふれるサウンド。アイルランド・スコットランドの伝統音楽がベース。',
+        compare: 'フォークメタルのケルト特化版。ヴァイキングメタルより明るく祝祭的。フラメンコメタルと同じ「民族+メタル」だが、音の方向性は真逆（北西欧 vs 南欧）。'
+      },
+      'フラメンコメタル': {
+        sound: 'スペインギターの情熱的なフレーズとメタルの重さが融合。切れ味のあるリズムと艶やかなメロディが同居。ラテン系の熱さが特徴。',
+        compare: 'フォークメタルの南欧特化版。ケルティックメタルより情熱的でセクシー。ネオクラシカルメタルとも近い（技巧派ギター）が、こちらはスペイン民謡が源泉。'
+      },
+      'ハードロック': {
+        sound: 'メタルより軽くポップで、ロックより重い。キャッチーなリフと歌えるメロディが核心。シンプルなコード進行で大きな音のうねりを作る。',
+        compare: 'ヘヴィメタルの「お兄さん」。メタルより攻撃性が低くポップ寄り。グラムメタルと近いが、ハードロックの方がよりシンプルで普遍的。Sunoでは最も汎用性が高いジャンルのひとつ。'
+      },
+      'グルーヴメタル': {
+        sound: 'ヘヴィなリフをミドルテンポで「乗れる」グルーヴに仕上げる。速すぎず、遅すぎない。体が自然に動くリズムの重さが最大の魅力。',
+        compare: 'スラッシュメタルから速さを引いてグルーヴを足したもの。ヘヴィメタルよりリフ中心でシンプル。サザンメタルと近いが、グルーヴメタルの方がより攻撃的。'
+      },
+      'オルタナティブメタル': {
+        sound: '重いギターと実験的なアレンジ、深いリリックが特徴。ヘヴィだがキャッチーで、怒りより「問いかけ」の感情が強い。変拍子や長い展開を使うことも。',
+        compare: 'ニューメタルよりずっと知的で深い。プログレッシブメタルほど複雑ではないが実験精神がある。グランジとメタルの中間にある「考えるメタル」。'
+      },
+      'メタルバラード': {
+        sound: 'メタルのパワーとバラードの叙情性が融合。静かなイントロから一気に爆発するダイナミクスが最大の武器。ピアノ・アコースティックギター・ストリングスが活躍。',
+        compare: 'ゴシックメタルより明るくポップ。シンフォニックメタルのスローな曲に近いが、メタルバラードはよりシンプルで感情直結型。Sunoで「泣ける曲」を作りたい時の最良の選択肢。'
+      },
+      'メロディックブラックメタル': {
+        sound: 'ブラックメタルの攻撃性にメロデスのような叙情的メロディを加えた。トレモロリフが美しくも邪悪。寒さと悲しさが共存するサウンド。',
+        compare: 'ブラックゲイズより攻撃的でブラックメタル寄り。シンフォニックブラックよりオーケストラ要素が少なく生々しい。メロデスと似ているが、より冷たく暗い。'
+      },
+      'アトモスフェリックブラックメタル': {
+        sound: '広大な自然・宇宙・孤独を音で表現する。長いトレモロリフが霧のように広がり、曲が10〜20分に及ぶことも。攻撃性より「空間と没入感」が核心。',
+        compare: 'ブラックメタルより攻撃性が低く環境音楽に近い。ポストメタルとも近いが、こちらはブラックメタルの冷たさと孤独感がある。ブラックゲイズより生々しく自然的。'
+      },
+      'プログレッシブデスメタル': {
+        sound: 'デスメタルの重さと激しさに、プログレの変拍子・複雑な曲構成・叙情的な展開を融合。静と動の対比が大きく、アコースティックパートを挟むことも多い。',
+        compare: 'プログレッシブメタルよりずっとヘヴィで残虐。メロデスより複雑で展開が多い。デスメタルより「聴かせる」要素が強い。OpethはクリーンとグロウルをBothで使う特異なスタイル。'
+      },
+      'テクニカルデスメタル': {
+        sound: '人間の演奏技術の限界に挑む超高速・超複雑なデスメタル。非常識なテンポ・変拍子・超絶技巧ギターソロが特徴。聴くより「見る」快感に近い。',
+        compare: 'デスメタルの中で最も技術的に要求が高い。プログレッシブデスと似ているが、こちらはより「速さと技巧の追求」が目的。感情より技術の極致。'
+      },
+      'ブルータルデスメタル': {
+        sound: '通常のデスメタルをさらに極限まで重く・速く・残虐にしたジャンル。ピッグスクィール（豚の鳴き声のような超低音ボーカル）が特徴的。メロディはほぼ存在しない。',
+        compare: 'デスメタルの過激化版。デスコアよりブレイクダウンが少なく純粋な速さと重さが核心。テクニカルデスとは方向性が違い、こちらは技術より「暴力性の密度」を追求する。'
+      },
+      'フューネラルドゥーム': {
+        sound: 'ドゥームメタルをさらに極端に遅くし、葬儀音楽のような絶望的な重さにしたジャンル。BPM40以下も珍しくない。1曲が30〜60分に及ぶこともある。聴くのに覚悟がいる。',
+        compare: 'ドゥームメタルの最も極端な派生。ドゥームデスよりさらに遅く叙情的。音楽というより「時間の崩壊体験」に近い。これを理解できると他のメタルが速く聴こえる。'
+      },
+      'ペイガンメタル': {
+        sound: '異教・土着信仰・シャーマニズムをテーマにしたメタル。焚き火・森・儀式のイメージ。民族楽器とヘヴィギターが共存し、呪術的な雰囲気がある。',
+        compare: 'ヴァイキングメタルより宗教的・呪術的。フォークメタルより暗くブラックメタルに近い。ケルティックメタルは「お祭り」だが、ペイガンメタルは「儀式」のイメージ。'
+      },
+      'シンフォニックデスメタル': {
+        sound: 'デスメタルの激しさにオーケストラ・合唱・映画音楽的な壮大さを融合。グロウルとオーケストラが交互に来る対比が強烈。ダークでシネマチックな音世界。',
+        compare: 'シンフォニックメタルよりずっと重く残虐。デスメタルよりメロディと壮大さがある。シンフォニックブラックと似ているが、こちらはデスメタルの重さが核心。'
+      },
+      'デスラッシュ': {
+        sound: 'スラッシュメタルの速さとデスメタルのブルータリティを掛け合わせた。スラッシュのリフの切れ味を保ちながらグロウルボーカルと激重ドラムを加えた「いいとこ取り」。',
+        compare: 'スラッシュより重くデスに近い。デスメタルよりリフが聴きやすく速さが際立つ。スラッシュからデスへの橋渡し的ジャンル。Sepulturaの中期あたりがまさにこれ。'
+      },
+      'メロディックメタルコア': {
+        sound: 'メタルコアにメロデスのような美しいギターメロディを加えた。激しいブレイクダウンと叙情的なクリーンコーラスが交互に来る構成が特徴。2000年代以降の最大勢力のひとつ。',
+        compare: 'メタルコアより美しくメロディアス。メロデスよりポップでアクセスしやすい。Sunoで「激しいけど聴きやすい」曲を作りたい時の定番ジャンル。'
+      },
+      'マスコア': {
+        sound: '変拍子・不規則なリズム・カオスな展開を極限まで推し進めたメタルコア。予測不能な曲展開と超テクニカルな演奏が特徴。「数学のような精密さ」から命名された。',
+        compare: 'メタルコアの超複雑版。テクニカルデスメタルとも近いがこちらはコアの要素が強い。プログレッシブメタルより攻撃的で「整理されていない」カオス感がある。'
+      },
+      'ブラックンドデスメタル': {
+        sound: 'ブラックメタルの邪悪な雰囲気とデスメタルの重さ・速さを完全に融合させた。冷たいトレモロリフとブラストビートが地獄的な密度で迫る。妥協のない極悪サウンド。',
+        compare: 'デスラッシュと似ているがブラック要素が強い。シンフォニックブラックより全く装飾がなく生々しい。デスメタルより大気的な邪悪さがある。最もエクストリームな融合ジャンルのひとつ。'
+      },
+      'サザンメタル': {
+        sound: 'アメリカ南部のブルース・カントリー・スワンプロックの泥臭さをメタルに融合。ミドルテンポのヘヴィなリフにゆったりとした南部の温度感が漂う。',
+        compare: 'グルーヴメタルと非常に近いが、こちらは南部アメリカの土臭さと黒人音楽の影響がより強い。スラッジメタルとも近いがよりロック寄り。「グルーヴ」より「フィール」が大事なジャンル。'
+      },
+      'エクストリームプログメタル': {
+        sound: 'プログレッシブメタルの知性とエクストリームメタル（デス・ブラック）の暴力性を融合。変拍子・超絶技巧・長尺展開にグロウルやブラストビートが乗る。知性と暴力の極北。',
+        compare: 'プログレッシブメタルよりずっと重く攻撃的。プログレッシブデスより複雑でアバンギャルド。「頭で聴く激しいメタル」の最高形態。Meshuggahのポリリズムは唯一無二。'
+      },
+      'カワイイメタル': {
+        sound: 'J-POPのメロディ・アイドル文化・カワイイ美学とヘヴィメタルが衝突・融合。甘いボーカルとブルータルなギター/ドラムが共存する究極の矛盾美。日本発の世界的ムーブメント。',
+        compare: 'ジャパンメタルの進化形。パワーメタルのキャッチーさとデスメタルの重さを極端に混在させる。「可愛い」と「激しい」の落差が最大の武器。SunoでBABYMETAL風を作るなら必須のジャンル。'
+      },
+    };
+
+    function searchByBand(query) {
+      const cards = document.querySelectorAll('.card');
+      const resultEl = document.getElementById('searchResult');
+      const q = query.trim().toLowerCase();
+
+      if (!q) {
+        cards.forEach(c => c.classList.remove('hidden'));
+        resultEl.textContent = '';
+        return;
+      }
+
+      let count = 0;
+      cards.forEach(card => {
+        const bands = card.querySelector('.band-names').textContent.toLowerCase();
+        const instruments = (card.dataset.instruments || '').toLowerCase();
+        const match = bands.includes(q) || instruments.includes(q);
+        card.classList.toggle('hidden', !match);
+        if (match) count++;
+      });
+
+      if (count === 0) {
+        resultEl.textContent = '見つかりませんでした。別のスペルで試してみてください。';
+        resultEl.style.color = '#c0392b';
+      } else {
+        resultEl.textContent = `${count}件のジャンルが見つかりました`;
+        resultEl.style.color = '#c9a84c';
+      }
+
+      document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+    }
+
+    const chuuniMap = {
+      '煌めく星空': ['壮大', '煌びやか', '映画的', '荘厳'],
+      '冥界への誘い': ['暗い', '邪悪', '退廃', '絶望', '暗黒'],
+      '大地の鼓動': ['民族', '北欧', '自然', '祝祭'],
+      '紅蓮の炎': ['爆走', '攻撃', '激しい', '疾走'],
+      '深淵の静寂': ['遅い', '空間的', '静寂', '孤独', '儚い'],
+      '白銀の刃': ['疾走', 'クラシック', '技巧', '英雄'],
+      '混沌の宴': ['カオス', '極端', '奇妙', '予測不能'],
+      '異界への扉': ['夢幻', '機械的', '実験', '幻想的'],
+      '鋼鉄の意志': ['王道', '英雄', '力強', 'ポジティブ'],
+      '太古の呪縛': ['重い', '霊的', 'ドロドロ', 'サイケ'],
+      '情熱の血路':   ['情熱', '疾走', '明るい', '祝祭', '開放感'],
+      '午前3時の呟き': ['ロマンチック', '儚い', 'エモーショナル', '哀愁'],
+      '可憐な刃':     ['可愛い', 'キャッチー', '個性派'],
+      '永遠の氷原':   ['冷たい', '孤独', '空間的'],
+      '獣の咆哮':     ['暗黒', '激烈', 'brutal'],
+      '泥と鉄と汗':   ['泥臭い', '土着', 'グルーヴ'],
+      '数学的狂気':   ['変拍子', '複雑', 'カオス'],
+      '絶望の讃美歌': ['絶望', '遅い'],
+      '聖戦の地平線': ['ドラマチック', '英雄', '壮大'],
+      '呪われた祝祭': ['霊的', '北欧', '祝祭'],
+    };
+
+    function filterByChuuni(el, phrase) {
+      const cards = document.querySelectorAll('.card');
+      document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.chuuni-tag').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      const keywords = chuuniMap[phrase] || [];
+      cards.forEach(card => {
+        const vibes = card.dataset.vibes || '';
+        const match = keywords.some(k => vibes.includes(k));
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    function openModal(card) {
+      const ja = card.querySelector('.card-ja').textContent;
+      const en = card.querySelector('.card-en').textContent;
+      const d = details[ja];
+      if (!d) return;
+      document.getElementById('modalTitleJa').textContent = ja;
+      document.getElementById('modalTitleEn').textContent = en;
+      document.getElementById('modalSound').textContent = d.sound;
+      document.getElementById('modalCompare').textContent = d.compare;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal(event) {
+      if (event && event.target !== document.getElementById('modalOverlay')) return;
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    document.getElementById('cardGrid').addEventListener('click', function(e) {
+      const card = e.target.closest('.card');
+      if (card) openModal(card);
+    });
+
+    function filterCards(key) {
+      const cards = document.querySelectorAll('.card');
+      const tags = document.querySelectorAll('.filter-tag');
+
+      tags.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.chuuni-tag').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+
+      cards.forEach(card => {
+        if (key === 'all') {
+          card.classList.remove('hidden');
+          return;
+        }
+        const vibes = card.dataset.vibes || '';
+        const keywords = filterMap[key] || [];
+        const match = keywords.some(k => vibes.includes(k));
+        card.classList.toggle('hidden', !match);
+      });
+    }
+  </script>
+
+</body>
+</html>

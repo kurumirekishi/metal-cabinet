@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>楽器エフェクト辞典 — METAL CABINET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0a0a;
+      color: #e0e0e0;
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    nav {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      display: flex;
+      gap: 12px;
+    }
+
+    nav a {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 0.5px solid #333;
+      color: #666;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    nav a:hover { color: #c9a84c; border-color: #c9a84c55; }
+    nav a.active { color: #c9a84c; border-color: #c9a84c55; }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      color: #f0f0f0;
+      letter-spacing: 0.1em;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .header-line {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin: 1rem auto 0;
+    }
+
+    .filter-section {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+    }
+
+    .filter-label {
+      font-size: 0.7rem;
+      color: #666;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .filter-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tag {
+      background: #1a1a1a;
+      color: #c9a84c;
+      font-size: 0.8rem;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 0.5px solid #c9a84c55;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .filter-tag:hover, .filter-tag.active {
+      background: #c9a84c;
+      color: #111;
+    }
+
+    .filter-tag.all.active {
+      background: #c0392b;
+      color: #fff;
+      border-color: #c0392b;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #111;
+      border: 0.5px solid #2a2a2a;
+      border-radius: 6px;
+      padding: 1.2rem 1.4rem;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: #444; }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .card-name {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #f0f0f0;
+    }
+
+    .card-category {
+      font-size: 0.7rem;
+      color: #c9a84c;
+      letter-spacing: 0.06em;
+      opacity: 0.8;
+    }
+
+    .card-divider {
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin: 8px 0 10px;
+    }
+
+    .effect-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .effect-tag {
+      background: #1e1e1e;
+      color: #c0392b;
+      font-size: 0.72rem;
+      padding: 3px 12px;
+      border-radius: 20px;
+      border: 0.5px solid #2e2e2e;
+    }
+
+    .card-desc {
+      font-size: 0.8rem;
+      color: #999;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .suno-box {
+      background: #0d0d0d;
+      border-radius: 4px;
+      padding: 8px 12px;
+      border-left: 2px solid #c0392b;
+    }
+
+    .suno-label {
+      font-size: 0.65rem;
+      color: #555;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .suno-text {
+      font-size: 0.75rem;
+      font-family: 'Courier New', monospace;
+      color: #e0e0e0;
+      line-height: 1.5;
+    }
+
+    .card.hidden { display: none; }
+
+    .chuuni-section {
+      max-width: 900px;
+      margin: 0 auto 2rem;
+      border-top: 0.5px solid #2a2a2a;
+      padding-top: 1rem;
+    }
+
+    .chuuni-label {
+      font-size: 0.7rem;
+      color: #c9a84c;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .chuuni-tag {
+      background: #0d0d0d;
+      color: #c9a84c;
+      font-size: 0.8rem;
+      padding: 5px 16px;
+      border-radius: 20px;
+      border: 0.5px solid #c9a84c44;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: background 0.2s, color 0.2s;
+      font-style: italic;
+    }
+
+    .chuuni-tag:hover, .chuuni-tag.active {
+      background: #c9a84c;
+      color: #0d0d0d;
+      font-style: italic;
+    }
+
+    /* モーダル */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: #111;
+      border: 0.5px solid #333;
+      border-radius: 6px;
+      padding: 1.8rem 2rem;
+      max-width: 520px;
+      width: 100%;
+      position: relative;
+    }
+
+    .modal::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: none;
+      border: none;
+      color: #555;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover { color: #c0392b; }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #f0f0f0;
+      margin-bottom: 2px;
+    }
+
+    .modal-category {
+      font-size: 0.75rem;
+      color: #c9a84c;
+      margin-bottom: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .modal-divider {
+      width: 32px;
+      height: 1px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      margin-bottom: 1.2rem;
+    }
+
+    .modal-section-label {
+      font-size: 0.65rem;
+      color: #666;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .modal-text {
+      font-size: 0.85rem;
+      color: #ccc;
+      line-height: 1.7;
+      margin-bottom: 1.2rem;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.7rem;
+      color: #333;
+      letter-spacing: 0.06em;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes glowPulse {
+      0%   { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+      40%  { color: #e05540; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
+      100% { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+    }
+
+    .page-hero {
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1008 50%, #0a0a0a 100%);
+      border: 0.5px solid #2a1f0a;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 75% 50%, rgba(201,168,76,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .page-hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 2.5rem;
+      flex-shrink: 0;
+      max-width: 460px;
+    }
+
+    .page-hero h1 {
+      font-family: 'Metal Mania', 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      color: #c9a84c;
+      letter-spacing: 0.12em;
+      animation: glowPulse 3.5s ease-in-out infinite;
+      line-height: 1.1;
+    }
+
+    .page-hero p {
+      font-size: 0.82rem;
+      color: #5a5040;
+      margin-top: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+
+    .page-hero .header-line {
+      margin-top: 1.2rem;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .page-hero-img {
+      position: absolute;
+      right: -10px;
+      bottom: 0;
+      height: 115%;
+      width: auto;
+      max-width: 60%;
+      object-fit: contain;
+      object-position: bottom right;
+      animation: float 4s ease-in-out infinite;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 22px rgba(201,168,76,0.25));
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">ジャンル辞典</a>
+    <a href="instruments.html" class="active">楽器エフェクト辞典</a>
+    <a href="history.html">メタル史</a>
+    <a href="style.html">スタイルワード</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-text">
+      <h1>INSTRUMENT EFFECTS</h1>
+      <p>楽器エフェクト辞典 — この音を入れると、こんな雰囲気になる</p>
+      <div class="header-line"></div>
+    </div>
+    <img src="images/chara-wolf.png" class="page-hero-img" alt="">
+  </div>
+
+  <div class="filter-section">
+    <p class="filter-label">雰囲気で探す</p>
+    <div class="filter-tags">
+      <span class="filter-tag all active" onclick="filterCards('all')">すべて</span>
+      <span class="filter-tag" onclick="filterCards('壮大')">壮大・映画的</span>
+      <span class="filter-tag" onclick="filterCards('神秘')">神秘的・幻想的</span>
+      <span class="filter-tag" onclick="filterCards('民族')">民族・大地</span>
+      <span class="filter-tag" onclick="filterCards('哀愁')">哀愁・叙情</span>
+      <span class="filter-tag" onclick="filterCards('力強')">力強い・重厚</span>
+      <span class="filter-tag" onclick="filterCards('スパイス')">スパイシー・意外性</span>
+      <span class="filter-tag" onclick="filterCards('可愛い')">可愛い・軽やか</span>
+      <span class="filter-tag" onclick="filterCards('軽やか')">軽い・自然</span>
+    </div>
+  </div>
+
+  <div class="chuuni-section">
+    <p class="chuuni-label">⚔ 厨二病タグ ⚔</p>
+    <div class="filter-tags">
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '魔法のステッキ')">魔法のステッキ</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '舞い上がる土埃')">舞い上がる土埃</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '異国の香り')">異国の香り</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, 'オオカミの眼差し')">オオカミの眼差し</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '胸を刺す孤独')">胸を刺す孤独</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '錆びた鍵と古い扉')">錆びた鍵と古い扉</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '嵐の予感')">嵐の予感</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '真夜中の道化師')">真夜中の道化師</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '翼の記憶')">翼の記憶</span>
+      <span class="chuuni-tag" onclick="filterByChuuni(this, '聖堂に響く声')">聖堂に響く声</span>
+    </div>
+  </div>
+
+  <div class="cards" id="cardGrid">
+
+    <div class="card" data-effects="壮大 映画的 英雄">
+      <div class="card-header">
+        <span class="card-name">French Horn</span>
+        <span class="card-category">金管楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">壮大</span>
+        <span class="effect-tag">英雄的</span>
+        <span class="effect-tag">映画的</span>
+        <span class="effect-tag">遠くの呼び声</span>
+      </div>
+      <p class="card-desc">シンフォニックメタルのイントロや山場に欠かせない。Nightwishやパワーメタルの英雄的な展開を一音で作れる。Timpaniとセットにするとより映画的に。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">french horn, orchestral, epic, heroic, cinematic</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="壮大 映画的 華やか スパイス">
+      <div class="card-header">
+        <span class="card-name">Trumpet</span>
+        <span class="card-category">金管楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">華やか</span>
+        <span class="effect-tag">勝利</span>
+        <span class="effect-tag">宣言</span>
+        <span class="effect-tag">ジャジー</span>
+      </div>
+      <p class="card-desc">パワーメタルのクライマックスに勝利の宣言として。メタルバラードの間奏では哀愁のジャズ風にも化ける。シンフォニックメタルのファンファーレにも鉄板。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">trumpet, brass, fanfare, victory, jazz</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="哀愁 叙情 温かい">
+      <div class="card-header">
+        <span class="card-name">Flugelhorn</span>
+        <span class="card-category">金管楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">哀愁</span>
+        <span class="effect-tag">温かみ</span>
+        <span class="effect-tag">夕暮れ</span>
+        <span class="effect-tag">叙情</span>
+      </div>
+      <p class="card-desc">メタルバラードの静かなソロパートに最適。ゴシックメタルの感情的なブリッジでも映える。トランペットより柔らかいので、激しさが続いた後の「抜け」に使いやすい。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">flugelhorn, mellow, melancholic, warm, lyrical</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 幻想 古風 スパイス">
+      <div class="card-header">
+        <span class="card-name">Harpsichord</span>
+        <span class="card-category">鍵盤楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">古風</span>
+        <span class="effect-tag">貴族的</span>
+        <span class="effect-tag">ゴシック</span>
+        <span class="effect-tag">薄暗い</span>
+      </div>
+      <p class="card-desc">ゴシックメタルやメロディックブラックメタルのイントロに一発で「バロック的邪悪さ」が出る。ネオクラシカルメタルのクラシカルなアレンジにも欠かせない。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">harpsichord, baroque, gothic, classical, dark, ornate</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 幻想 壮大 哀愁">
+      <div class="card-header">
+        <span class="card-name">Harp</span>
+        <span class="card-category">弦楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">天上的</span>
+        <span class="effect-tag">夢幻</span>
+        <span class="effect-tag">浄化</span>
+        <span class="effect-tag">美しい</span>
+      </div>
+      <p class="card-desc">シンフォニックメタルの静かなブリッジや夢幻的なパートに。ゴシックメタルでは天国と地獄の対比として使うと効果的。Nightwish系の曲で最もよく聴く楽器のひとつ。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">harp, ethereal, angelic, dreamy, heavenly</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 幻想 繊細 可愛い">
+      <div class="card-header">
+        <span class="card-name">Celesta</span>
+        <span class="card-category">鍵盤楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">夢幻</span>
+        <span class="effect-tag">繊細</span>
+        <span class="effect-tag">魔法</span>
+        <span class="effect-tag">冬</span>
+      </div>
+      <p class="card-desc">カワイイメタルのキラキラしたアレンジや、シンフォニックメタルの幻想的なパートに。ゴシックメタルのダーク系曲に入れると「失われた無邪気さ」の対比が生まれる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">celesta, magical, delicate, crystalline, fairy</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 スパイス 透明感 可愛い">
+      <div class="card-header">
+        <span class="card-name">Glockenspiel</span>
+        <span class="card-category">打楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">透明感</span>
+        <span class="effect-tag">光</span>
+        <span class="effect-tag">無邪気</span>
+        <span class="effect-tag">冷たい</span>
+      </div>
+      <p class="card-desc">シンフォニックメタルのオーケストラアレンジのアクセントに。ケルティックメタルの明るく祝祭的な場面にも映える。少量でもメロディが一気に輝く。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">glockenspiel, metallic, bright, innocent, sparkling</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 幻想 スパイス 可愛い">
+      <div class="card-header">
+        <span class="card-name">Music Box</span>
+        <span class="card-category">その他</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">幼少期</span>
+        <span class="effect-tag">儚さ</span>
+        <span class="effect-tag">記憶</span>
+        <span class="effect-tag">夢</span>
+      </div>
+      <p class="card-desc">ゴシックメタルのイントロに「壊れかけた夢」の雰囲気を一発で作れる。メタルバラードの静寂パートや、ブラックメタル系の「失われた幼少期」的イメージにも効果的。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">music box, nostalgic, fragile, childhood, dreamy, bittersweet</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="哀愁 神秘 民族 叙情 軽やか">
+      <div class="card-header">
+        <span class="card-name">Flute</span>
+        <span class="card-category">木管楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">軽やか</span>
+        <span class="effect-tag">自然</span>
+        <span class="effect-tag">清涼</span>
+        <span class="effect-tag">夢見がち</span>
+      </div>
+      <p class="card-desc">フォークメタル・ケルティックメタルの主役格。シンフォニックメタルのオーケストラアレンジの彩りにも。アトモスフェリックブラックメタルの森・自然パートにも溶け込む。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">flute, airy, nature, light, pastoral, breeze</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 力強 大地">
+      <div class="card-header">
+        <span class="card-name">Bagpipes</span>
+        <span class="card-category">民族楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">民族的</span>
+        <span class="effect-tag">荒野</span>
+        <span class="effect-tag">旅立ち</span>
+        <span class="effect-tag">行進</span>
+      </div>
+      <p class="card-desc">ケルティックメタルやヴァイキングメタルには欠かせない。ペイガンメタルの儀式的な場面にも。一音で北欧・ケルトの荒野が広がる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">bagpipes, celtic, folk, outdoor, march, highland</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 力強 大地">
+      <div class="card-header">
+        <span class="card-name">Taiko</span>
+        <span class="card-category">民族楽器（和）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">力強い</span>
+        <span class="effect-tag">戦</span>
+        <span class="effect-tag">和</span>
+        <span class="effect-tag">圧倒的</span>
+      </div>
+      <p class="card-desc">シンフォニックデスメタルやエクストリームプログメタルのクライマックスに和の衝撃を足せる。カワイイメタルやジャパンメタル全般にも。一発で日本的な緊張感が生まれる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">taiko, japanese drums, powerful, war, ceremonial, epic</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="哀愁 民族 神秘 叙情">
+      <div class="card-header">
+        <span class="card-name">Shakuhachi</span>
+        <span class="card-category">民族楽器（和）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">孤独</span>
+        <span class="effect-tag">禅</span>
+        <span class="effect-tag">侘び寂び</span>
+        <span class="effect-tag">空虚</span>
+      </div>
+      <p class="card-desc">アトモスフェリックブラックメタルの静寂パートや、ジャパンメタルの和の核心に。カワイイメタルの和要素としても使える。一音で禅的な空間が生まれる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">shakuhachi, japanese flute, zen, solitude, meditative, wabi-sabi</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 神秘 叙情 軽やか">
+      <div class="card-header">
+        <span class="card-name">Shinobue</span>
+        <span class="card-category">民族楽器（和）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">清明</span>
+        <span class="effect-tag">祭り</span>
+        <span class="effect-tag">和風</span>
+        <span class="effect-tag">清涼</span>
+      </div>
+      <p class="card-desc">フォークメタル的な和の祭り感や、ジャパンメタルの疾走パートに。シャクハチより明るいので、軽やかな場面やカワイイメタルのスパイスとしても使いやすい。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">shinobue, japanese flute, festival, pure, summer, traditional</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 神秘 叙情 哀愁">
+      <div class="card-header">
+        <span class="card-name">Shamisen</span>
+        <span class="card-category">民族楽器（和）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">和</span>
+        <span class="effect-tag">緊張感</span>
+        <span class="effect-tag">粋</span>
+        <span class="effect-tag">哀愁</span>
+      </div>
+      <p class="card-desc">ジャパンメタルのイントロや間奏に。侍・江戸・妖怪的な緊張感を一発で作れる。ブラックメタル系に混ぜると「呪術的」な雰囲気になる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">shamisen, japanese, traditional, tension, edo, samurai</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 神秘 哀愁">
+      <div class="card-header">
+        <span class="card-name">Koto</span>
+        <span class="card-category">民族楽器（和）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">和</span>
+        <span class="effect-tag">雅</span>
+        <span class="effect-tag">静謐</span>
+        <span class="effect-tag">月</span>
+      </div>
+      <p class="card-desc">ジャパンメタルの静かなパートや、シンフォニックメタルのオリエンタルなアクセントに。シャミセンより穏やかなので間奏や「息継ぎ」のパートに使いやすい。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">koto, japanese, elegant, moonlit, traditional, serene</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 民族 哀愁">
+      <div class="card-header">
+        <span class="card-name">Ney</span>
+        <span class="card-category">民族楽器（中東）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">砂漠</span>
+        <span class="effect-tag">霊的</span>
+        <span class="effect-tag">古代</span>
+        <span class="effect-tag">神秘</span>
+      </div>
+      <p class="card-desc">フラメンコメタルやペイガンメタルの民族色を強めたい時に。シンフォニックメタルの中東的アクセントとしても。神秘的なイントロに入れると一気に異世界感が出る。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">ney, middle eastern, mystical, ancient, spiritual, desert</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 スパイス 大地">
+      <div class="card-header">
+        <span class="card-name">Tabla</span>
+        <span class="card-category">民族楽器（インド）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">インド</span>
+        <span class="effect-tag">瞑想</span>
+        <span class="effect-tag">複雑なリズム</span>
+        <span class="effect-tag">トランス</span>
+      </div>
+      <p class="card-desc">フォークメタルの民族色を出したい時に。プログレッシブメタルの変拍子的なリズムアクセントとしても面白い。Sunoで「exotic percussion」と合わせると効果が上がる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">tabla, indian, meditative, exotic, rhythmic, trance</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 スパイス 大地">
+      <div class="card-header">
+        <span class="card-name">Darbuka</span>
+        <span class="card-category">民族楽器（中東）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">中東</span>
+        <span class="effect-tag">ダンス</span>
+        <span class="effect-tag">情熱</span>
+        <span class="effect-tag">トライバル</span>
+      </div>
+      <p class="card-desc">フラメンコメタルやペイガンメタルのリズムアクセントに。シンフォニックメタルのエキゾチックな場面にも。中東・地中海の熱さを一発で出せる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">darbuka, middle eastern, dance, passionate, tribal, groove</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="スパイス 民族 大地 軽やか">
+      <div class="card-header">
+        <span class="card-name">Marimba</span>
+        <span class="card-category">打楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">木の温もり</span>
+        <span class="effect-tag">素朴</span>
+        <span class="effect-tag">アフリカ</span>
+        <span class="effect-tag">リズミカル</span>
+      </div>
+      <p class="card-desc">フォークメタルやサザンメタルの土臭い自然感に。オルタナティブメタルの実験的アレンジにも意外に合う。少量でも一気に「大地」の感覚が出る。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">marimba, wooden, earthy, african, rhythmic, organic</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="スパイス 意外性">
+      <div class="card-header">
+        <span class="card-name">Steel Pan</span>
+        <span class="card-category">打楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">カリブ</span>
+        <span class="effect-tag">解放感</span>
+        <span class="effect-tag">楽園</span>
+        <span class="effect-tag">夏</span>
+      </div>
+      <p class="card-desc">ドゥームやスラッジ系のダークな曲に混ぜると最高の意外性スパイスに。オルタナティブメタルの実験パートにも。一発で南国の解放感が生まれる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">steel pan, caribbean, tropical, sunny, uplifting, paradise</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="スパイス 意外性">
+      <div class="card-header">
+        <span class="card-name">Woodblock</span>
+        <span class="card-category">打楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">コミカル</span>
+        <span class="effect-tag">リズムアクセント</span>
+        <span class="effect-tag">意外性</span>
+        <span class="effect-tag">木</span>
+      </div>
+      <p class="card-desc">ジャパンメタルの和のリズムアクセントや、マスコアの不規則なリズム実験に。Sunoで使うと「オフビートな遊び」が加わる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">woodblock, percussive, quirky, accent, rhythmic</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="スパイス 意外性 哀愁">
+      <div class="card-header">
+        <span class="card-name">Saxophone</span>
+        <span class="card-category">木管楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">ジャジー</span>
+        <span class="effect-tag">官能的</span>
+        <span class="effect-tag">夜の都会</span>
+        <span class="effect-tag">大人</span>
+      </div>
+      <p class="card-desc">オルタナティブメタルやグルーヴメタルに入れると都会的な官能性が生まれる。メタルバラードの間奏にも意外にはまる。ニューメタルにも前例あり。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">saxophone, jazz, sultry, urban, night, smoky</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="力強 大地">
+      <div class="card-header">
+        <span class="card-name">Double Bass Drums</span>
+        <span class="card-category">打楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">疾走感</span>
+        <span class="effect-tag">重厚</span>
+        <span class="effect-tag">圧倒的</span>
+        <span class="effect-tag">メタルの核心</span>
+      </div>
+      <p class="card-desc">スラッシュ・デスメタル・ブラックメタル全般の疾走感の核心。テクニカルデスメタルでは人間の限界を試す演奏に。ブラストビートとして使うと一気にエクストリームになる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">double bass drums, blast beat, metal, fast, powerful, driving</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="力強 大地">
+      <div class="card-header">
+        <span class="card-name">Distortion Guitar</span>
+        <span class="card-category">電気楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">力強い</span>
+        <span class="effect-tag">カタルシス</span>
+        <span class="effect-tag">エネルギー</span>
+        <span class="effect-tag">反骨</span>
+      </div>
+      <p class="card-desc">メタル全ジャンルの魂。ダウンチューニングでドゥーム・グルーヴ系に、高速刻みでスラッシュ・デス系に化ける。Sunoで最初に入れるべき必須タグ。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">distortion guitar, electric guitar, heavy, powerful, metal, riff</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="力強 映画的 壮大">
+      <div class="card-header">
+        <span class="card-name">Snare Drum</span>
+        <span class="card-category">打楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">行進</span>
+        <span class="effect-tag">緊張感</span>
+        <span class="effect-tag">映画的</span>
+        <span class="effect-tag">軍隊</span>
+      </div>
+      <p class="card-desc">スラッシュやパワーメタルのクライマックス前の「タメ」に最強の効果。シンフォニックメタルの軍楽的な行進シーンにも。ロールで一気に緊張感が高まる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">snare drum, military, march, dramatic, roll, tension</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="壮大 力強 映画的">
+      <div class="card-header">
+        <span class="card-name">Timpani</span>
+        <span class="card-category">打楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">壮大</span>
+        <span class="effect-tag">迫り来る</span>
+        <span class="effect-tag">映画的</span>
+        <span class="effect-tag">重厚</span>
+      </div>
+      <p class="card-desc">シンフォニックメタルやシンフォニックデスメタルの重心。French Hornとセットにすると映画的な壮大さが出る。低音ロールでクライマックス前の緊張感を演出。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">timpani, orchestral, dramatic, powerful, cinematic, kettledrum</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="壮大 神秘 力強">
+      <div class="card-header">
+        <span class="card-name">Pipe Organ</span>
+        <span class="card-category">鍵盤楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">神聖</span>
+        <span class="effect-tag">ゴシック</span>
+        <span class="effect-tag">圧倒的</span>
+        <span class="effect-tag">教会</span>
+      </div>
+      <p class="card-desc">ゴシックメタルやブラックメタルのイントロに「教会の邪悪さ」を一発で作れる。低音域ではドゥームメタルの地響き感に、高音域ではシンフォニックメタルの荘厳さに使い分けられる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">pipe organ, gothic, church, sacred, massive, baroque</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="哀愁 叙情 神秘">
+      <div class="card-header">
+        <span class="card-name">Cello</span>
+        <span class="card-category">弦楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">深い哀愁</span>
+        <span class="effect-tag">ドラマチック</span>
+        <span class="effect-tag">温かみ</span>
+        <span class="effect-tag">叙情</span>
+      </div>
+      <p class="card-desc">ゴシックメタルやメロデスの感情的なブリッジに最適。メタルバラードの静かなパートにも。ゴシックメタルでは女性ボーカルと絡めると涙もの。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">cello, strings, melancholic, deep, emotional, dramatic</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="壮大 神秘 力強">
+      <div class="card-header">
+        <span class="card-name">Choir</span>
+        <span class="card-category">声楽</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">神聖</span>
+        <span class="effect-tag">壮大</span>
+        <span class="effect-tag">荘厳</span>
+        <span class="effect-tag">合唱</span>
+      </div>
+      <p class="card-desc">シンフォニックメタルやパワーメタルのクライマックスに必須。グレゴリオ聖歌風にするとゴシック・ブラック系に、エピックコーラスにするとパワーメタル系に。シンフォニックデスメタルでもよく使われる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">choir, epic, choral, sacred, voices, gregorian, epic choir</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 スパイス 意外性">
+      <div class="card-header">
+        <span class="card-name">Theremin</span>
+        <span class="card-category">電子楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">不気味</span>
+        <span class="effect-tag">SF</span>
+        <span class="effect-tag">幽霊</span>
+        <span class="effect-tag">異次元</span>
+      </div>
+      <p class="card-desc">アトモスフェリックブラックメタルの幽霊的な空間や、ドゥームメタルの超常的な場面に。オルタナティブメタルの実験パートに入れると一気に「別次元」になる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">theremin, eerie, ghostly, sci-fi, horror, otherworldly, strange</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="民族 神秘 スパイス">
+      <div class="card-header">
+        <span class="card-name">Hurdy-gurdy</span>
+        <span class="card-category">民族楽器（欧州）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">中世</span>
+        <span class="effect-tag">ドローン</span>
+        <span class="effect-tag">吟遊詩人</span>
+        <span class="effect-tag">暗い</span>
+      </div>
+      <p class="card-desc">ヴァイキングメタルやペイガンメタルの儀式感に欠かせない。ケルティックメタルのドローン音として中世感を足したい時に。フォークメタル全般の「旅人感」に。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">hurdy-gurdy, medieval, folk, drone, dark, celtic, ancient</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="哀愁 民族 神秘">
+      <div class="card-header">
+        <span class="card-name">Duduk</span>
+        <span class="card-category">民族楽器（アルメニア）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">古代</span>
+        <span class="effect-tag">深い哀愁</span>
+        <span class="effect-tag">霊的</span>
+        <span class="effect-tag">涙</span>
+      </div>
+      <p class="card-desc">ゴシックメタルやシンフォニックデスメタルの感情的な間奏に。映画「グラディエーター」で世界的に有名になった音。「悲しみ」を最も直接的に届けられる楽器として、メタルバラードにも。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">duduk, armenian, ancient, melancholic, spiritual, haunting</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="力強 民族 大地">
+      <div class="card-header">
+        <span class="card-name">Didgeridoo</span>
+        <span class="card-category">民族楽器（アボリジナル）</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">大地の底</span>
+        <span class="effect-tag">超低音</span>
+        <span class="effect-tag">原始</span>
+        <span class="effect-tag">ドローン</span>
+      </div>
+      <p class="card-desc">ドゥームメタルやフューネラルドゥームの「大地の重さ」を増幅させる。サザンメタルやスラッジメタルの土着感にも。低音ドローンがすべてを飲み込む圧倒的な質感。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">didgeridoo, aboriginal, drone, deep, primal, earth, tribal</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="神秘 哀愁 スパイス 可愛い">
+      <div class="card-header">
+        <span class="card-name">Ocarina</span>
+        <span class="card-category">その他</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">無邪気</span>
+        <span class="effect-tag">冒険</span>
+        <span class="effect-tag">ノスタルジア</span>
+        <span class="effect-tag">純粋</span>
+      </div>
+      <p class="card-desc">ゴシックメタルやメロデスのダーク系曲に入れると「失われた無邪気さ」の対比が生まれる。カワイイメタルのファンタジー感や、アトモスフェリックブラックメタルの静寂パートにも。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">ocarina, innocent, adventure, nostalgic, pure, fantasy</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="力強 大地">
+      <div class="card-header">
+        <span class="card-name">7 / 8-string Guitar</span>
+        <span class="card-category">電気楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">超ヘヴィ</span>
+        <span class="effect-tag">低音</span>
+        <span class="effect-tag">どろどろ</span>
+        <span class="effect-tag">ジェント感</span>
+      </div>
+      <p class="card-desc">ジェントやプログレッシブメタルの「重さ」の核心。テクニカルデスやエクストリームプログメタルの超低域リフに。7弦がメタルコア系、8弦がより極端なダウンチューニングに使われる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">7-string guitar, 8-string guitar, djent, heavy, low tuning, drop tuned</p>
+      </div>
+    </div>
+
+    <div class="card" data-effects="力強 大地">
+      <div class="card-header">
+        <span class="card-name">Bass Guitar</span>
+        <span class="card-category">電気楽器</span>
+      </div>
+      <div class="card-divider"></div>
+      <div class="effect-tags">
+        <span class="effect-tag">地響き</span>
+        <span class="effect-tag">グルーヴ</span>
+        <span class="effect-tag">土台</span>
+        <span class="effect-tag">重さの正体</span>
+      </div>
+      <p class="card-desc">グルーヴメタルでは歪ませたベースが「どろどろ感」の正体。スラッジやドゥームではベースの重さが主役。Sunoでは「distorted bass」タグでヘヴィ感を一気に強められる。</p>
+      <div class="suno-box">
+        <p class="suno-label">Suno タグ</p>
+        <p class="suno-text">bass guitar, distorted bass, heavy, groove, foundation, low end</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <p class="modal-title" id="modalTitle"></p>
+      <p class="modal-category" id="modalCategory"></p>
+      <div class="modal-divider"></div>
+      <p class="modal-section-label">どんな雰囲気になるか</p>
+      <p class="modal-text" id="modalMood"></p>
+      <p class="modal-section-label">使い所・アドバイス</p>
+      <p class="modal-text" id="modalTip"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>METAL CABINET — アトリエひす鳥</p>
+  </footer>
+
+  <script>
+    const instrumentDetails = {
+      'French Horn': {
+        mood: '曲全体に映画的な広がりをもたらす。遠くから鳴り響くような感覚が「何かが始まる」予感を生む。シンフォニックメタルやパワーメタルとの相性が抜群。',
+        tip: 'イントロやサビの頭に入れると一気に壮大になる。単独で使うより他の弦楽器と重ねると効果的。'
+      },
+      'Trumpet': {
+        mood: '勝利の高揚感から夜の哀愁まで振り幅が大きい。メタルに入れると最初は違和感があるが、慣れると「これだ」となる。',
+        tip: 'ファンファーレ的に使うと英雄感が出る。逆にミュートトランペットをゆっくり使うと夜の都会っぽくなる。'
+      },
+      'Flugelhorn': {
+        mood: '夕暮れ時の切なさと温かさが同居する音。トランペットより内省的で感情的。聴く人の心に直接届く。',
+        tip: '感情的なクライマックスの後、静かに入れると涙腺に来る。単独ソロとして使うのが最も効果的。'
+      },
+      'Harpsichord': {
+        mood: 'バロック時代の優雅な邪悪さ。「古い城」「呪われた貴族」のような世界観を瞬時に作れる。ゴシックなイントロに最適。',
+        tip: 'イントロの数小節だけ使って、その後ヘヴィなギターに切り替えると対比が劇的。長く使いすぎると古臭くなるので注意。'
+      },
+      'Harp': {
+        mood: '天上的な美しさと浄化感。重くダークな曲の中に入れると、光が差し込むような対比効果が生まれる。',
+        tip: 'グリッサンド（指で弦を一気に流す奏法）を入れると一瞬で夢幻的になる。間奏や曲の転換点に。'
+      },
+      'Celesta': {
+        mood: 'チャイコフスキーが「くるみ割り人形」で使った魔法の音。繊細で儚く、現実ではない場所にいる感覚。',
+        tip: '少量でいい。メロディを1オクターブ上でなぞるだけで曲が一気に輝く。冬・雪・星のイメージに。'
+      },
+      'Glockenspiel': {
+        mood: '金属的だが温かみもある透明感。無邪気さと神秘さが同居する。星が降るような、光が散るようなイメージ。',
+        tip: 'アクセントとして1〜2音入れるだけでも十分効果的。多用するとうるさくなるので「隠し味」として使う。'
+      },
+      'Music Box': {
+        mood: '懐かしくて少し切ない。壊れかけた夢の中にいるような感覚。大人になってから聴く子供の歌のような哀愁。',
+        tip: 'イントロをMusic Boxだけで始めて、ヘヴィな曲に展開すると衝撃的な対比になる。記憶・回想のシーンに。'
+      },
+      'Flute': {
+        mood: '風・自然・自由のイメージ。フォーク系では民族感を、シンフォニック系では清涼感を、プログレでは幻想感を加える。',
+        tip: '速いパッセージ（フレーズ）で疾走感を、ゆっくりした長い音で叙情感を演出できる。万能なスパイス。'
+      },
+      'Bagpipes': {
+        mood: '荒涼とした大地と旅立ちの感覚。スコットランドの丘や戦場の夜明けが目に浮かぶ。強く太い音で場を支配する。',
+        tip: 'ドローン（持続低音）が常に鳴っているのが特徴。曲のキーに合わせる必要があるので注意。'
+      },
+      'Taiko': {
+        mood: '圧倒的な力と決意。日本の祭りと戦の両方を持つ。低い周波数が体に響く物理的な迫力がある。',
+        tip: 'クライマックスに向けてだんだん加速させると盛り上がりが最高になる。通常ドラムと重ねても映える。'
+      },
+      'Shakuhachi': {
+        mood: '一音一音に魂が宿る。孤独・無常・侘び寂びの極致。西洋音楽にはない「間（ま）」の美学がある。',
+        tip: '音と音の間の「無音」も表現の一部。無理にたくさん吹かせず、余白を大切に。静寂との対比が命。'
+      },
+      'Shinobue': {
+        mood: 'シャクハチより明るく活発。夏祭りや清流のイメージ。日本の音として使いやすく、すぐに和の雰囲気になる。',
+        tip: 'フォークメタルやヴァイキングメタルの和版として使うと面白い。アジアンメタルのスパイスに。'
+      },
+      'Shamisen': {
+        mood: '江戸の街角と侍の緊張感。三味線の「バチっ」とした音は他に代えがたい独自の存在感がある。',
+        tip: 'ギターリフの代わりにシャミセンリフを入れると劇的に和風になる。ゴシックとの相性も意外といい。'
+      },
+      'Koto': {
+        mood: '月夜の静謐さと雅な上品さ。シャミセンほど激しくなく、落ち着いた和の世界観を作る。',
+        tip: '間奏やブリッジに静かに入れると品格が上がる。ハープと似た用途で使えるが、より和風になる。'
+      },
+      'Ney': {
+        mood: '魂の奥底に触れるような霊的な響き。中東・ペルシャ・古代の世界への扉を開く音。',
+        tip: 'ゴシックやブラックメタルに入れると異次元感が増す。「砂漠の孤独」を出したい時に。'
+      },
+      'Tabla': {
+        mood: 'インドの複雑なリズムが異世界感を生む。同じフレーズを繰り返す中で微妙に変化し、トランス状態を誘う。',
+        tip: 'プログレッシブメタルやジェントと組み合わせると化学反応が起きる。長めのインタールードに。'
+      },
+      'Darbuka': {
+        mood: '情熱と踊りのリズム。中東の夜市や神秘的な儀式のイメージ。タブラより直接的でダンサブル。',
+        tip: 'フォークメタルの中東版として使える。速いリズムは疾走感に、ゆっくりは官能的な雰囲気に。'
+      },
+      'Marimba': {
+        mood: '木の温もりと大地のリズム。アフリカの土臭さと素朴さ。少量入れるだけで曲に「有機的な」質感が生まれる。',
+        tip: '隠し味として最適。ベースラインをマリンバでなぞると重くなりすぎず温かみが出る。'
+      },
+      'Steel Pan': {
+        mood: '太陽・海・楽園の音。ダークでヘヴィな曲に入れると衝撃的な対比効果。「こんな使い方あり？」という意外性が最大の武器。',
+        tip: 'あえてダークな曲のイントロに使ってから一気に重くなると印象的。常識を破りたい時に。'
+      },
+      'Woodblock': {
+        mood: '乾いたリズムのアクセント。コミカルにも神秘的にもなれる不思議な楽器。少量で曲にリズムの変化を与える。',
+        tip: 'アジア系の曲に合わせると民族感が出る。プログレやアヴァンギャルドのリズムのスパイスに。'
+      },
+      'Saxophone': {
+        mood: '夜の都会と官能的なムード。メタルに入れると最初は違和感があるが、それが最高のスパイスになる。',
+        tip: 'インダストリアルやニューメタルに自然に馴染む。ゴシックやプログレに入れると大人っぽい深みが出る。'
+      },
+      'Double Bass Drums': {
+        mood: '疾走感と重厚さの源。足で刻む超高速リズムが曲全体を前へ前へと押し進める。メタルの心臓部。',
+        tip: '常に入れるより要所で使うと効果が増す。スローパートとの対比で「来た！」という感覚を演出できる。'
+      },
+      'Snare Drum': {
+        mood: '軍隊の行進と緊張感を同時に呼び起こす。クライマックスに向けたロールは聴く人の心拍数を上げる。映画音楽的な「何かが始まる」感覚に。',
+        tip: 'クライマックス前のスネアロールは最強の盛り上げ技。ティンパニと組み合わせると映画音楽感がMAXになる。'
+      },
+      'Timpani': {
+        mood: 'オーケストラの重心を担う低音打楽器。クレッシェンドロールで迫り来る感覚を作る。重くて壮大。',
+        tip: 'fffのクライマックスに向けてロールを入れると圧巻。フレンチホルンとの組み合わせが鉄板。シンフォニック系に必須。'
+      },
+      'Pipe Organ': {
+        mood: '高音域は神聖・天上的、低音域は邪悪・圧倒的という二面性が最大の魅力。教会の音圧体験を曲に持ち込める。',
+        tip: '低音のペダル音だけで曲が一気に重くなる。ゴシックメタルのイントロに入れると荘厳さが爆発する。'
+      },
+      'Cello': {
+        mood: '人の声に最も近いと言われる弦楽器。深くて温かく、哀愁と力強さが同居する。聴く人の感情を直接揺さぶる。',
+        tip: 'ソロチェロは感情的なブリッジに最適。コード弾きで重ねると壮大なストリングス感が出る。ハープと合わせると美しい。'
+      },
+      'Choir': {
+        mood: '人の声の集合体が持つ圧倒的な壮大さ。グレゴリオ聖歌風なら邪悪・神秘的に、エピックコーラスなら英雄的・荘厳になる。',
+        tip: 'Sunoで "choir" と入れるだけで自動でいい感じになる。"dark choir" と "epic choir" で雰囲気が大きく変わるので試してみて。'
+      },
+      'Theremin': {
+        mood: '触れずに演奏する幽霊楽器。人の声のようで人ではない不気味さ。SF映画やホラーの定番だが、メタルに入れると最高の異次元感。',
+        tip: 'メロディをなぞらせると不気味さMAX。ブラックゲイズやインダストリアルと組み合わせると化学反応が起きる。'
+      },
+      'Hurdy-gurdy': {
+        mood: '中世ヨーロッパの吟遊詩人の音。ドローン音（持続低音）が常に鳴り続ける独特の引きずる質感。暗くて土臭い。',
+        tip: 'ヴァイキングメタルとの相性が抜群。フォークメタルに入れると一気に中世感が増す。ブラックメタルとも意外に合う。'
+      },
+      'Duduk': {
+        mood: 'アルメニアの木管楽器。人が泣いているような深い哀愁。魂の深いところに触れる音で、聴いた人は必ず「何これ」となる。',
+        tip: 'ゴシック・シンフォニック系の間奏に入れると泣ける。長い音を伸ばすだけで感情が爆発する。少量で十分効果的。'
+      },
+      'Didgeridoo': {
+        mood: 'オーストラリア先住民の楽器。大地の底から響くような超低音ドローン。体に響く物理的な重さと原始的なエネルギー。',
+        tip: 'ドゥームやスラッジのイントロに入れると圧倒的な重さになる。通常ドラムと重ねて使うと大地が揺れるような感覚に。'
+      },
+      'Ocarina': {
+        mood: '無邪気さと冒険心の象徴。ダーク系の曲の中に入れると「失われた無邪気さ」や「子供の頃の記憶」という感情が生まれる対比効果が強力。',
+        tip: 'Music Boxと似た用途だが、より「冒険」「旅」のイメージが強い。イントロに使ってから一気に重くなる展開が印象的。'
+      },
+      '7 / 8-string Guitar': {
+        mood: '通常のギターより低い弦を追加した重低音ギター。ジェント・デスコアの「どろどろ感」と「機械的な重さ」の源。',
+        tip: '低弦リフだけで曲が一気に重くなる。ディストーションと組み合わせると地響きのような重さになる。"djent" タグと一緒に使うと効果的。'
+      },
+      'Bass Guitar': {
+        mood: '曲の「重さ」の正体の半分はベース。普段は縁の下の力持ちだが、歪ませて前に出すと圧倒的なヘヴィ感になる。',
+        tip: '"distorted bass" や "heavy bass" をタグに入れると一気に重くなる。ドラムとの組み合わせで曲の土台が決まる。'
+      },
+      'Distortion Guitar': {
+        mood: '歪んだ音がもたらす解放感とカタルシス。怒り・悲しみ・喜びすべての感情を10倍に増幅させる。',
+        tip: 'ゲインの量で雰囲気が大きく変わる。低ゲインはブルーズ寄り、高ゲインはデス・ブラック寄りになる。'
+      },
+    };
+
+    const filterMap = {
+      '壮大': ['壮大', '映画的', '英雄'],
+      '神秘': ['神秘', '幻想', '繊細', '哀愁'],
+      '民族': ['民族', '大地', '叙情'],
+      '哀愁': ['哀愁', '叙情', '神秘'],
+      '力強': ['力強', '大地'],
+      'スパイス': ['スパイス', '意外性', '哀愁'],
+      '可愛い': ['可愛い'],
+      '軽やか': ['軽やか'],
+    };
+
+    const chuuniMap = {
+      '魔法のステッキ':   ['Music Box', 'Celesta', 'Glockenspiel', 'Ocarina'],
+      '舞い上がる土埃':   ['Taiko', 'Didgeridoo', 'Double Bass Drums', 'Bass Guitar'],
+      '異国の香り':       ['Ney', 'Duduk', 'Darbuka', 'Tabla', 'Shamisen'],
+      'オオカミの眼差し': ['French Horn', 'Trumpet', '7 / 8-string Guitar', 'Distortion Guitar'],
+      '胸を刺す孤独':     ['Flugelhorn', 'Cello', 'Shakuhachi', 'Duduk'],
+      '錆びた鍵と古い扉': ['Harpsichord', 'Theremin', 'Pipe Organ', 'Hurdy-gurdy'],
+      '嵐の予感':         ['Timpani', 'Snare Drum', 'Distortion Guitar', '7 / 8-string Guitar'],
+      '真夜中の道化師':   ['Saxophone', 'Steel Pan', 'Woodblock', 'Marimba'],
+      '翼の記憶':         ['Flute', 'Harp', 'Shinobue', 'Koto'],
+      '聖堂に響く声':     ['Choir', 'Pipe Organ', 'Cello', 'Harp'],
+    };
+
+    function filterByChuuni(el, phrase) {
+      document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.chuuni-tag').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      const names = chuuniMap[phrase] || [];
+      document.querySelectorAll('.card').forEach(card => {
+        const name = card.querySelector('.card-name').textContent.trim();
+        const match = names.includes(name);
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    function filterCards(key) {
+      const cards = document.querySelectorAll('.card');
+      const tags = document.querySelectorAll('.filter-tag');
+      tags.forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.chuuni-tag').forEach(t => t.classList.remove('active'));
+      event.target.classList.add('active');
+      cards.forEach(card => {
+        if (key === 'all') { card.classList.remove('hidden'); return; }
+        const effects = card.dataset.effects || '';
+        const keywords = filterMap[key] || [];
+        const match = keywords.some(k => effects.includes(k));
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    function openModal(card) {
+      const name = card.querySelector('.card-name').textContent;
+      const category = card.querySelector('.card-category').textContent;
+      const d = instrumentDetails[name];
+      if (!d) return;
+      document.getElementById('modalTitle').textContent = name;
+      document.getElementById('modalCategory').textContent = category;
+      document.getElementById('modalMood').textContent = d.mood;
+      document.getElementById('modalTip').textContent = d.tip;
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal(event) {
+      if (event && event.target !== document.getElementById('modalOverlay')) return;
+      document.getElementById('modalOverlay').classList.remove('open');
+    }
+
+    document.getElementById('cardGrid').addEventListener('click', function(e) {
+      const card = e.target.closest('.card');
+      if (card) openModal(card);
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>メタル史 — METAL CABINET</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0a; color: #e0e0e0;
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+      min-height: 100vh; padding: 2rem 1rem;
+    }
+
+    nav { max-width: 1100px; margin: 0 auto 2rem; display: flex; gap: 12px; }
+    nav a {
+      font-size: 0.75rem; letter-spacing: 0.08em; text-decoration: none;
+      padding: 5px 16px; border-radius: 20px; border: 0.5px solid #333;
+      color: #666; transition: color 0.2s, border-color 0.2s;
+    }
+    nav a:hover { color: #c9a84c; border-color: #c9a84c55; }
+    nav a.active { color: #c9a84c; border-color: #c9a84c55; }
+
+    header { text-align: center; margin-bottom: 2rem; }
+    header h1 { font-size: 2rem; font-weight: 500; color: #f0f0f0; letter-spacing: 0.1em; }
+    header p { font-size: 0.85rem; color: #666; margin-top: 0.5rem; letter-spacing: 0.05em; }
+    .header-line { width: 80px; height: 2px; margin: 1rem auto 0; background: linear-gradient(90deg, #cc2222, #c9a84c); }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Metal Mania', 'Cinzel', serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.18em;
+      color: #c9a84c;
+      text-transform: uppercase;
+      margin: 4rem 0 0.5rem;
+      text-shadow: 0 0 14px rgba(201,168,76,0.5), 0 2px 8px rgba(0,0,0,0.8);
+      position: relative;
+    }
+    .section-title::before, .section-title::after {
+      content: '';
+      display: inline-block;
+      vertical-align: middle;
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a84c);
+      margin: 0 1.2rem;
+    }
+    .section-title::after {
+      background: linear-gradient(90deg, #c9a84c, transparent);
+    }
+    .section-hint { text-align: center; font-size: 0.72rem; color: #555; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+
+    /* ===== DNODE WRAP (spiky border) ===== */
+    .dnode-wrap {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      padding: 1.5px;
+      background: #883030;
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+      filter: drop-shadow(0 3px 10px rgba(0,0,0,0.7));
+      transition: filter 0.15s;
+      cursor: pointer;
+    }
+    .dnode-wrap:hover {
+      background: #dd3333;
+      filter: drop-shadow(0 0 10px rgba(210,50,50,0.5)) drop-shadow(0 3px 10px rgba(0,0,0,0.8));
+    }
+    .dnode-wrap.origin {
+      background: #9a7810;
+      filter: drop-shadow(0 0 8px rgba(180,140,20,0.3)) drop-shadow(0 3px 10px rgba(0,0,0,0.7));
+    }
+    .dnode-wrap.origin:hover {
+      background: #c9a84c;
+      filter: drop-shadow(0 0 14px rgba(201,168,76,0.55)) drop-shadow(0 3px 10px rgba(0,0,0,0.8));
+    }
+    .dnode-wrap.source {
+      background: #2a2a2a;
+      filter: none;
+    }
+    .dnode-wrap.source:hover { background: #444; }
+
+    /* ===== DIAGRAM ===== */
+    .diagram-outer { overflow-x: auto; padding: 0 0 2rem; }
+    #diagramContainer { position: relative; width: 1100px; height: 1580px; }
+    #edgeSvg { position: absolute; top: 0; left: 0; width: 1100px; height: 1580px; }
+
+    .dnode {
+      display: block;
+      background: linear-gradient(160deg, #1e0a0a 0%, #110606 100%);
+      clip-path: polygon(8px 0%, calc(100% - 8px) 0%, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0% calc(100% - 8px), 0% 8px);
+      padding: 9px 17px;
+      text-align: center;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .dnode-wrap:hover .dnode { background: linear-gradient(160deg, #2a0e0e 0%, #180808 100%); }
+
+    .dnode-name { display: block; font-size: 0.84rem; color: #f0dada; font-weight: 600; letter-spacing: 0.05em; }
+    .dnode-year { display: block; font-size: 0.64rem; color: #cc4444; margin-top: 4px; letter-spacing: 0.08em; }
+
+    .dnode-wrap.origin .dnode {
+      background: linear-gradient(160deg, #1e1500 0%, #110d00 100%);
+    }
+    .dnode-wrap.origin:hover .dnode { background: linear-gradient(160deg, #2a1e00 0%, #181100 100%); }
+    .dnode-wrap.origin .dnode-name { color: #f0d870; font-size: 0.9rem; }
+    .dnode-wrap.origin .dnode-year { color: #b89020; }
+
+    .dnode-wrap.source .dnode { background: #111; }
+    .dnode-wrap.source .dnode-name { color: #555; }
+    .dnode-wrap.source .dnode-year { color: #333; }
+
+    /* ===== POPUP ===== */
+    .popup {
+      position: fixed; background: #1a1212;
+      border: 1px solid #cc3333; border-radius: 6px;
+      padding: 1rem 1.2rem; max-width: 340px; width: 90%;
+      z-index: 300; display: none;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.9);
+    }
+    .popup.visible { display: block; }
+    .popup.node-mode { border-color: #c9a84c; background: #15130a; }
+    .popup-sub {
+      font-size: 0.68rem; color: #cc4444; letter-spacing: 0.08em;
+      margin-bottom: 0.6rem; padding-right: 1.5rem;
+    }
+    .popup.node-mode .popup-sub { color: #c9a84c; }
+    .popup-desc { font-size: 0.82rem; line-height: 1.75; color: #c0c0c0; }
+    .popup-artists {
+      display: none; font-size: 0.73rem; color: #c9a84c;
+      margin-top: 0.7rem; line-height: 1.6;
+    }
+    .popup-artists.on { display: block; }
+    .popup-artists span { color: #555; }
+    .popup-close {
+      position: absolute; top: 0.5rem; right: 0.6rem;
+      color: #555; cursor: pointer; font-size: 1rem;
+      background: none; border: none;
+    }
+    .popup-close:hover { color: #fff; }
+
+    /* ===== TIMELINE ===== */
+    .tl-wrap { max-width: 960px; margin: 0 auto 4rem; }
+
+    .tl-col-headers {
+      display: grid;
+      grid-template-columns: 88px 1fr 1fr;
+      gap: 0 1.5rem;
+      padding: 0 0 0.6rem;
+      border-bottom: 1px solid #222;
+      margin-bottom: 0;
+    }
+    .tl-col-headers span { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; }
+    .tl-col-headers .h-metal { color: #883333; }
+    .tl-col-headers .h-world { color: #334477; }
+
+    .tl-entry {
+      display: grid;
+      grid-template-columns: 88px 1fr 1fr;
+      gap: 0 1.5rem;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid #181818;
+    }
+    .tl-era {
+      font-size: 0.68rem; color: #c9a84c;
+      letter-spacing: 0.06em; padding-top: 0.15rem;
+      line-height: 1.5;
+    }
+    .tl-metal {
+      font-size: 0.82rem; line-height: 1.8; color: #cc9999;
+      padding-right: 1.2rem; border-right: 1px solid #2a1818;
+    }
+    .tl-world {
+      font-size: 0.82rem; line-height: 1.8; color: #8899bb;
+      padding-left: 0.2rem;
+    }
+
+    @media (max-width: 640px) {
+      .tl-col-headers { display: none; }
+      .tl-entry { grid-template-columns: 1fr; gap: 0.6rem 0; }
+      .tl-era { color: #c9a84c; font-size: 0.7rem; font-weight: 600; }
+      .tl-metal { border-right: none; padding-right: 0; border-bottom: 1px solid #2a1818; padding-bottom: 0.8rem; }
+      .tl-world { padding-left: 0; }
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(0px); }
+      50%  { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @keyframes glowPulse {
+      0%   { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+      40%  { color: #e05540; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
+      100% { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
+    }
+
+    .page-hero {
+      max-width: 900px;
+      margin: 0 auto 2.5rem;
+      position: relative;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f0f0f 0%, #1a1008 50%, #0a0a0a 100%);
+      border: 0.5px solid #2a1f0a;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 75% 50%, rgba(201,168,76,0.04) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .page-hero-text {
+      position: relative;
+      z-index: 2;
+      padding: 2rem 2.5rem;
+      flex-shrink: 0;
+      max-width: 460px;
+    }
+
+    .page-hero h1 {
+      font-family: 'Metal Mania', 'Cinzel', serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      color: #c9a84c;
+      letter-spacing: 0.12em;
+      animation: glowPulse 3.5s ease-in-out infinite;
+      line-height: 1.1;
+    }
+
+    .page-hero p {
+      font-size: 0.82rem;
+      color: #5a5040;
+      margin-top: 0.6rem;
+      letter-spacing: 0.1em;
+    }
+
+    .page-hero .header-line {
+      margin-top: 1.2rem;
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, #c0392b, #c9a84c);
+    }
+
+    .page-hero-img {
+      position: absolute;
+      right: -10px;
+      bottom: 0;
+      height: 115%;
+      width: auto;
+      max-width: 60%;
+      object-fit: contain;
+      object-position: bottom right;
+      animation: float 4s ease-in-out infinite;
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 22px rgba(201,168,76,0.25));
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">ジャンル辞典</a>
+    <a href="instruments.html">楽器エフェクト</a>
+    <a href="history.html" class="active">メタル史</a>
+    <a href="style.html">スタイルワード</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-text">
+      <h1>METAL HISTORY</h1>
+      <p>メタル音楽の誕生と進化 — ジャンル家系図と歴史年表</p>
+      <div class="header-line"></div>
+    </div>
+    <img src="images/chara-band.png" class="page-hero-img" alt="">
+  </div>
+
+  <!-- ===== FAMILY TREE ===== -->
+  <p class="section-title">ジャンル家系図</p>
+  <p class="section-hint">ジャンル名をクリック → ジャンル解説 ／ 線をクリック → 影響関係の解説</p>
+
+  <div class="diagram-outer">
+    <div id="diagramContainer">
+      <svg id="edgeSvg"></svg>
+    </div>
+  </div>
+
+  <!-- Popup (shared for nodes + edges) -->
+  <div class="popup" id="popup">
+    <button class="popup-close" onclick="closePopup()">✕</button>
+    <div class="popup-sub" id="popupSub"></div>
+    <div class="popup-desc" id="popupDesc"></div>
+    <div class="popup-artists" id="popupArtists"><span>代表：</span><span id="popupArtistsText"></span></div>
+  </div>
+
+  <!-- ===== TIMELINE ===== -->
+  <p class="section-title">歴史年表</p>
+
+  <div class="tl-wrap">
+    <div class="tl-col-headers">
+      <span></span>
+      <span class="h-metal">メタルの歴史</span>
+      <span class="h-world">世界とカルチャー → 音楽への影響</span>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1950s–<br>60s</div>
+      <div class="tl-metal">Jimi Hendrix・Creamがギターの「歪み」を発明。ブルースの感情表現とロックの電力増幅が融合。メタルの語法はほぼすべてここで生まれた。</div>
+      <div class="tl-world">ベトナム戦争・公民権運動が社会の怒りを爆発させ、ロックが「反抗の音楽」になった。Elvis以降の若者文化の攻撃性は年々増し、やがてメタルの土台となる。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1969–70</div>
+      <div class="tl-metal"><strong>Black Sabbath</strong>誕生。「Black Sabbath」の重低音リフでヘヴィメタルが生まれた。オカルト・戦争・絶望が歌詞のテーマになり「音楽で暗闇を語る」扉が開いた。</div>
+      <div class="tl-world">アポロ月面着陸（1969）で人類が夢の頂点に立った同じ年、ウッドストックで「愛と平和」の限界も見えた。「理想の終わり」という虚無感が、Black Sabbathの暗い世界観と完全に共鳴した。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1970s</div>
+      <div class="tl-metal">Judas Priest・Deep PurpleがHeavy Metalを洗練。ツインギター・高音ボーカル確立。Black Sabbathのダークな側面が独立し、Doom Metalの原型も生まれ始める。</div>
+      <div class="tl-world">オイルショック（1973・1979）で先進国が「成長の限界」を初めて体感。失業率上昇・閉塞感・労働者の怒り。この重さがそのままDoom Metalのテーマになっていった。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1979–80</div>
+      <div class="tl-metal"><strong>NWOBHM</strong>（英国新波）勃興。Iron Maiden・Motörhead・Saxon。ツインリードギターと叙事詩的な曲構成が確立され、後のすべてのメタルの直接の親となった。</div>
+      <div class="tl-world">サッチャー政権誕生（1979）で炭鉱閉鎖・失業率激増。労働者階級の若者の怒りとパンクの反骨精神がNWOBHMの燃料になった。「怒りを音楽に」する伝統がここで確立された。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1981–83</div>
+      <div class="tl-metal">Metallica「Kill 'Em All」（1983）で<strong>Thrash Metal</strong>誕生。Big 4（Metallica・Megadeth・Slayer・Anthrax）が互いを意識しながら加速し合った。</div>
+      <div class="tl-world">MTV開局（1981）で音楽は「見るもの」になった。しかしテレビに映らないアンダーグラウンドシーンが独自に力を強め、Thrash Metalはその流れに乗った。「MTV嫌い」がスラッシャーのアイデンティティでもあった。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1984–87</div>
+      <div class="tl-metal">Helloween「Keeper of the Seven Keys」（1987）で<strong>Power Metal</strong>確立。Metallica「Master of Puppets」（1986）が最高傑作。Death「Scream Bloody Gore」で<strong>Death Metal</strong>誕生。</div>
+      <div class="tl-world">チェルノブイリ原発事故（1986）で核の恐怖が現実になった。Metallicaの「Master of Puppets」や「Disposable Heroes」は核戦争・軍国主義を直接テーマにしており、時代の恐怖と完全に同期していた。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1989–90</div>
+      <div class="tl-metal">Dream Theater「Images and Words」で<strong>Progressive Metal</strong>確立。Ministry「Mind is a Terrible Thing to Taste」で<strong>Industrial Metal</strong>誕生。</div>
+      <div class="tl-world">ベルリンの壁崩壊（1989）・東欧解放。西側と東欧・北欧の音楽シーンが溶け合い始め、ノルウェーのアンダーグラウンドが世界につながる契機になった。これが1991年のBlack Metal爆発の伏線となる。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1991–93</div>
+      <div class="tl-metal">ノルウェーで<strong>Black Metal</strong>勃興（Mayhem・Burzum）。教会放火・殺人事件が続発。Paradise Lost「Gothic」でGothic Metal。EmperorでSymphonic Black誕生。</div>
+      <div class="tl-world">Nirvana「Nevermind」（1991）グランジ旋風でメジャーシーンが激変し「ヘヴィな音楽」が大衆化した。またインターネット商用化（1993）で音楽情報がWebで流れ始め、マニアックなメタルシーンが世界中のリスナーに届くようになった。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1992–97</div>
+      <div class="tl-metal">At the Gates・In Flamesで<strong>Melodic Death Metal</strong>誕生（Gothenburg Sound）。Skyclad・Finntrollで<strong>Folk Metal</strong>開花。Nightwish（1997）で<strong>Symphonic Metal</strong>確立。</div>
+      <div class="tl-world">映画「ブレイブハート」（1995）・「ロード・オブ・ザ・リング」の映像化への期待。ファンタジー・中世・民族叙事詩への大衆的関心の高まりが、Folk MetalとSymphonic Metalの世界観と完全に一致し、追い風になった。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">1994–2000s</div>
+      <div class="tl-metal">Korn（1994）で<strong>Nu-Metal</strong>全盛。Killswitch Engage（2002）で<strong>Metalcore</strong>台頭。メタルが若者大衆文化に浸透した時代。</div>
+      <div class="tl-world">Napster登場（1999）で音楽のP2P共有が爆発・業界激震。インディーバンドが自力でファンを集められる時代が始まり、アンダーグラウンドのメタルバンドも恩恵を受けた。iPod誕生（2001）で音楽はさらに個人のものになった。</div>
+    </div>
+
+    <div class="tl-entry">
+      <div class="tl-era">2008–</div>
+      <div class="tl-metal">Periphery・Animals as Leadersで<strong>Djent</strong>誕生。Vildhjartaが「<strong>Thall</strong>」を生む。配信時代でジャンル融合が加速し、サブジャンルが無限に増殖し始める。</div>
+      <div class="tl-world">Spotify誕生（2008）でストリーミング時代へ。YouTube・SNSで世界中のバンドが即座につながり、ジャンルの境界が溶け始めた。2020年代にはSunoなどAI音楽ツールが登場し「メタルの作り方」が根本から問い直されている。</div>
+    </div>
+
+  </div><!-- .tl-wrap -->
+
+  <script>
+    const NODE_H = 44;
+    const CANVAS_W = 1100;
+    const CANVAS_H = 1580;
+
+    const nodes = {
+      'Blues / Rock':      { cx: 560, cy: 110,  year: '1950s–60s', cls: 'source' },
+      'Heavy Metal':       { cx: 560, cy: 240,  year: '1969–',     cls: 'origin' },
+      'Doom Metal':        { cx: 140, cy: 385,  year: '1970s–'                   },
+      'NWOBHM':            { cx: 560, cy: 430,  year: '1979–'                    },
+      'Speed Metal':       { cx: 560, cy: 545,  year: '1981–'                    },
+      'Thrash Metal':      { cx: 380, cy: 665,  year: '1983–'                    },
+      'Power Metal':       { cx: 710, cy: 665,  year: '1984–'                    },
+      'Death Metal':       { cx: 270, cy: 790,  year: '1987–'                    },
+      'Progressive Metal': { cx: 820, cy: 860,  year: '1989–'                    },
+      'Industrial Metal':  { cx: 990, cy: 860,  year: '1989–'                    },
+      'Black Metal':       { cx: 430, cy: 980,  year: '1991–'                    },
+      'Gothic Metal':      { cx: 140, cy: 1010, year: '1991–'                    },
+      'Melodic Death':     { cx: 270, cy: 1100, year: '1992–'                    },
+      'Symphonic Black':   { cx: 430, cy: 1110, year: '1993–'                    },
+      'Folk Metal':        { cx: 790, cy: 1090, year: '1994–'                    },
+      'Nu-Metal':          { cx: 990, cy: 1010, year: '1994–'                    },
+      'Viking Metal':      { cx: 920, cy: 1150, year: '1988–'                    },
+      'Symphonic Metal':   { cx: 710, cy: 1280, year: '1997–'                    },
+      'Metalcore':         { cx: 990, cy: 1190, year: '2000s–'                   },
+      'Celtic Metal':      { cx: 710, cy: 1420, year: '1990s–'                   },
+      'Djent / Thall':     { cx: 820, cy: 1490, year: '2008–'                    },
+    };
+
+    const genreDesc = {
+      'Blues / Rock': {
+        era: '1950年代〜1960年代　Source',
+        desc: 'メタルの源流。Robert JohnsonやMuddy Watersのブルースが持つ「感情の直接的な爆発」と、Jimi Hendrixが確立した「歪んだギターの音」が融合し、メタルのすべての語法が生まれた。',
+        artists: 'Robert Johnson, Muddy Waters, Jimi Hendrix, Cream, Led Zeppelin（初期）',
+      },
+      'Heavy Metal': {
+        era: '1969年〜　Origin',
+        desc: 'Black Sabbathの1970年のアルバムでヘヴィメタルが誕生。重低音リフ・ディストーション・暗いテーマが特徴。オカルト・戦争・社会不安を歌い、当時の若者の閉塞感を体現した。名前の由来はSteppenwolf「Born to Be Wild」の歌詞という説が有力。',
+        artists: 'Black Sabbath, Deep Purple, Judas Priest',
+      },
+      'Doom Metal': {
+        era: '1970年代〜',
+        desc: 'Black Sabbathのダーク・スローな側面を極端に推し進めたジャンル。遅く・重く・暗い。絶望・喪失・死・虚無がテーマ。「聴くのに体力がいる」ジャンルで、一曲が20分以上になることも珍しくない。',
+        artists: 'Black Sabbath（初期）, Candlemass, Saint Vitus, Electric Wizard, My Dying Bride',
+      },
+      'NWOBHM': {
+        era: '1979年〜　New Wave of British Heavy Metal',
+        desc: 'イギリスで起きたメタルの第二波。ツインリードギター・高音ボーカル・ドラマチックな曲構成が特徴。後のスラッシュ・パワー・スピードメタル全てに直接影響を与えた、メタル史上最重要ムーブメントのひとつ。',
+        artists: 'Iron Maiden, Judas Priest, Saxon, Motörhead, Diamond Head',
+      },
+      'Speed Metal': {
+        era: '1981年〜',
+        desc: 'NWOBHMをさらに加速させた過渡的ジャンル。スラッシュとパワーメタル両方の直接の親。このジャンル自体は短命だったが、そこから生まれた2つのジャンルが現在のメタルシーンをほぼ形作っている。',
+        artists: 'Exciter, Raven, early Metallica, early Helloween',
+      },
+      'Thrash Metal': {
+        era: '1983年〜',
+        desc: '「Big 4」（Metallica・Megadeth・Slayer・Anthrax）が確立した「速い・激しい・攻撃的」なメタル。パンクの反体制精神とNWOBHMの速さを融合。社会批判・核戦争・政治腐敗がテーマ。Metallica「Master of Puppets」（1986）はロック史上最高傑作のひとつ。',
+        artists: 'Metallica, Megadeth, Slayer, Anthrax, Testament, Exodus',
+      },
+      'Power Metal': {
+        era: '1984年〜',
+        desc: 'Helloweenが確立した「英雄的・ファンタジー的なメタル」。速くてメロディアスなギター・力強いクリーンボーカル・ドラゴンや剣士をテーマにした歌詞が特徴。ヨーロッパ（独・芬・伊・瑞）で特に発展。日本でも絶大な人気。',
+        artists: 'Helloween, Blind Guardian, DragonForce, Stratovarius, Sonata Arctica, Angra, Heavenly, Twilight Force, Beast in Black, Impellitteri',
+      },
+      'Death Metal': {
+        era: '1987年〜',
+        desc: 'グロウル（唸るような歌唱）・超速ブラストビート・複雑なリズムが特徴。フロリダ州が発祥。一見無秩序に聴こえるが構造は非常に複雑で、ジャズにも比肩する演奏技術が要求される。',
+        artists: 'Death, Morbid Angel, Cannibal Corpse, Obituary, Deicide',
+      },
+      'Progressive Metal': {
+        era: '1989年〜',
+        desc: 'Dream Theaterが確立した「知的でテクニカルなメタル」。変拍子（5/8・7/16など）・長大な曲構成（10〜20分）・クラシック/ジャズからの影響が特徴。単純なリフの繰り返しを避け、極めて高い演奏技術を追求する。',
+        artists: 'Dream Theater, Tool, Opeth, Porcupine Tree, Queensrÿche',
+      },
+      'Industrial Metal': {
+        era: '1989年〜',
+        desc: '機械的なリズム・シンセサイザー・サンプリング・歪んだボーカルが特徴。社会批判・全体主義・機械化する人間がテーマ。Rammsteinはドイツ語歌詞と火炎パフォーマンスで世界規模の成功を収めた。',
+        artists: 'Ministry, Rammstein, Nine Inch Nails, KMFDM, Fear Factory',
+      },
+      'Black Metal': {
+        era: '1991年〜　第二波ブラックメタル',
+        desc: 'ノルウェーで爆発。コープスペイント（白黒の死者メイク）・サタニズム・反キリスト教がシンボル。高音の絶叫・トレモロリフ・ブラストビートが特徴。教会放火・殺人事件が続発した、音楽史上最もスキャンダラスなシーン。',
+        artists: 'Mayhem, Burzum, Darkthrone, Emperor, Immortal, Gorgoroth',
+      },
+      'Gothic Metal': {
+        era: '1991年〜',
+        desc: 'ドゥームの暗さにゴシックロックの退廃的ロマンを加えたジャンル。Paradise Lostが創始者。退廃・ロマンス・儚さ・死の美しさがテーマ。後に「Beauty and the Beast」スタイル（男性グロウル×女性クリーン）が広まった。',
+        artists: 'Paradise Lost, Type O Negative, My Dying Bride, Lacuna Coil, HIM',
+      },
+      'Melodic Death': {
+        era: '1992年〜　Gothenburg Sound',
+        desc: 'スウェーデンのイェーテボリ発祥「Gothenburg Sound」。デスメタルの激しさにNWOBHMのメロディを融合。ツインリードギターの叙情的メロディが特徴で、デスメタルの中で最も聴きやすい。日本でも絶大な人気。',
+        artists: 'At the Gates, In Flames, Dark Tranquillity, Arch Enemy, Children of Bodom',
+      },
+      'Symphonic Black': {
+        era: '1993年〜　Symphonic Black Metal',
+        desc: 'ブラックメタルにオーケストラ・コーラス・クラシック的壮大さを加えた。EmperorのIn the Nightside Eclipse（1994）が礎。ブラックメタルの邪悪さと美的荘厳さが共存する矛盾が最大の魅力。',
+        artists: 'Emperor, Dimmu Borgir, Cradle of Filth, Carach Angren',
+      },
+      'Folk Metal': {
+        era: '1994年〜',
+        desc: '民族楽器（バグパイプ・フィドル・フルート等）をメタルに持ち込んだジャンル。Skyclad（英国）が先駆者。地域によって北欧・ケルト・地中海・中東・スラブと個性が大きく異なる。各国の民族・伝承・自然がテーマ。',
+        artists: 'Skyclad, Finntroll, Eluveitie, Arkona, Månegarm, Korpiklaani',
+      },
+      'Nu-Metal': {
+        era: '1994年〜',
+        desc: 'ラップ・ヒップホップとメタルを融合。ターンテーブル・ラップパート・極端なダウンチューニングが特徴。1990年代後半〜2000年代初頭に爆発的に流行。多くの人をメタルに引き込んだ功績は大きい。',
+        artists: 'Korn, Linkin Park, Limp Bizkit, Slipknot, System of a Down',
+      },
+      'Viking Metal': {
+        era: '1988年〜',
+        desc: 'Bathoryが1988年に確立。北欧神話・ヴァイキングの伝説・雄大な自然がテーマ。ブラックメタルから派生しながらも、ダークさより壮大さ・誇り・自然の神秘を重視する。ロングボート・オーディン・ラグナロクがお約束のテーマ。',
+        artists: 'Bathory, Enslaved, Amon Amarth, Månegarm, Tyr, Einherjer',
+      },
+      'Symphonic Metal': {
+        era: '1997年〜',
+        desc: 'フルオーケストラとメタルを融合。Nightwishが1997年に確立し、女性ソプラノボーカルとメタルバンドの組み合わせを世界に広めた。壮大な映画音楽のような展開と叙事詩的テーマが特徴。',
+        artists: 'Nightwish, Epica, Within Temptation, Therion, Delain',
+      },
+      'Metalcore': {
+        era: '2000年代〜',
+        desc: 'メタルとハードコアパンクを融合。「ブレイクダウン」（超スローで激重なリフ）とクリーンコーラスの対比が特徴。2000年代のティーンに大流行し、現在もプログレッシブ・メタルコアなどサブジャンルが増殖中。',
+        artists: 'Killswitch Engage, As I Lay Dying, Trivium, Bring Me the Horizon, Architects',
+      },
+      'Celtic Metal': {
+        era: '1990年代〜',
+        desc: 'フォークメタルのケルト（アイルランド・スコットランド・ブルターニュ）文化に特化したサブジャンル。バグパイプ・ティン・ホイッスル・ハープが活躍。Eluveitieは古代ガリア語で歌う徹底ぶり。',
+        artists: 'Eluveitie, Cruachan, Waylander, Primordial, Mägo de Oz',
+      },
+      'Djent / Thall': {
+        era: '2008年〜',
+        desc: 'Meshuggahが生み出した「djent（ジェント）」音（7〜8弦ギターのパームミュートによる低弦の刻み）を中心とするジャンル。超ポリリズミックで機械的な重さが特徴。Vildhjartaはさらに独自進化させ「Thall」という空間的サウンドを生み出した。',
+        artists: 'Meshuggah, Periphery, Animals as Leaders, Vildhjarta, Tesseract',
+      },
+    };
+
+    const edges = [
+      { from: 'Blues / Rock',     to: 'Heavy Metal',       color: '#cc6633', desc: 'Jimi HendrixやCreamが確立した「歪み」の美学と、ブルースの感情的なフレーズがメタルのギター言語の源泉になった。ペンタトニックスケールと激しいチョーキングは今もメタルの核心にある。' },
+      { from: 'Heavy Metal',      to: 'Doom Metal',        color: '#885533', desc: 'Black Sabbathの最も遅く暗い楽曲（「Black Sabbath」「Electric Funeral」）を極端に推し進めた。「遅さそのものが重さになる」という逆転の発想がドゥームメタルを生んだ。' },
+      { from: 'Heavy Metal',      to: 'NWOBHM',            color: '#cc3333', desc: 'Black Sabbath・Judas PriestのHeavy Metalをベースにしつつ、イギリスの若者がさらに速く・ドラマチックに発展させた。サッチャー政権下の閉塞感と怒りがエネルギーになった。' },
+      { from: 'Heavy Metal',      to: 'Progressive Metal', color: '#336699', desc: 'クラシック音楽・ジャズの複雑な構成法をロック/メタルに持ち込んだ。Rush・King Crimsonらプログレロックの影響を受けたDream Theaterが、変拍子と長大な曲構成を極めた。' },
+      { from: 'Heavy Metal',      to: 'Industrial Metal',  color: '#446688', desc: 'メタルの重さとアヴァンギャルドなノイズ実験が融合した。Ministry・Nine Inch Nailsが機械的リズム・サンプリング・歪んだボーカルをメタルに持ち込み、全く新しいテクスチャーを生んだ。' },
+      { from: 'NWOBHM',           to: 'Speed Metal',       color: '#cc3333', desc: 'Iron MaidenとDiamond Headの高速リフをさらに加速させた。まだメロディを保ちながら純粋なスピードを追求した過渡的ジャンル。後のスラッシュとパワーメタル両方の直接の親。' },
+      { from: 'Speed Metal',      to: 'Thrash Metal',      color: '#cc2222', desc: 'スピードメタルにアメリカのハードコアパンクの反体制精神と攻撃性を注入した。「もっと速く・もっと激しく」という競争がBig 4（Metallica・Megadeth・Slayer・Anthrax）を生み出した。' },
+      { from: 'Speed Metal',      to: 'Power Metal',       color: '#cc7733', desc: 'スピードメタルのエネルギーにヨーロッパ的なメロディとファンタジーの物語性を加えた。Helloween「Keeper of the Seven Keys」（1987）が決定打となり、英雄叙事詩的メタルが確立した。' },
+      { from: 'Doom Metal',       to: 'Gothic Metal',      color: '#885577', desc: 'ドゥームの遅く暗い音世界にゴシックロック（The Cure・Bauhaus）の退廃的なロマンと美意識を加えた。Paradise Lost「Gothic」（1991）がまさしくその名の通り誕生した瞬間。' },
+      { from: 'Thrash Metal',     to: 'Death Metal',       color: '#aa2222', desc: 'スラッシュの速度と攻撃性をさらに過激化させた。グロウル（唸るような歌唱）・ブラストビート・複雑なリズムを採用。フロリダ州でDeathとMorbid Angelが「聴くのが怖い音楽」を確立した。' },
+      { from: 'Thrash Metal',     to: 'Black Metal',       color: '#883355', desc: 'スラッシュの暴力性にサタニズムへの傾倒が融合し、ノルウェーの若者が独自に過激化させた。コープスペイント・教会放火・反キリスト教がシンボルになり、音楽史上最もスキャンダラスなシーンが生まれた。' },
+      { from: 'Death Metal',      to: 'Melodic Death',     color: '#cc4444', desc: 'デスメタルの激しさにNWOBHMのツインリードメロディを接ぎ木した。スウェーデンのイェーテボリで誕生した「Gothenburg Sound」。At the Gates「Slaughter of the Soul」（1995）が聖典とされる。' },
+      { from: 'Black Metal',      to: 'Symphonic Black',   color: '#773366', desc: 'ブラックメタルの邪悪さにオーケストラ・コーラス・クラシック的壮大さを加えた。EmperorのIn the Nightside Eclipse（1994）が礎。悪魔崇拝と荘厳な美が共存する矛盾が魅力。' },
+      { from: 'Black Metal',      to: 'Viking Metal',      color: '#775588', desc: 'ノルウェーのブラックメタルシーンから生まれたが、サタニズムより北欧神話・ヴァイキングの誇りと自然を選んだ。ブラックメタルの荒々しさに土着の誇りが加わった。' },
+      { from: 'Power Metal',      to: 'Symphonic Metal',   color: '#cc8822', desc: 'パワーメタルの壮大な叙事詩性にフルオーケストラを大々的に投入した。Nightwishが1997年「Angels Fall First」で確立し、女性ソプラノ×メタルバンドというスタイルを世界に広めた。' },
+      { from: 'Power Metal',      to: 'Folk Metal',        color: '#997722', desc: 'パワーメタルの叙事的・民族的な要素をさらに推し進め、各国固有の民族楽器（バグパイプ・フィドルなど）を直接持ち込んだ。Skyclad（英国）が1990年代初頭に先駆けた。' },
+      { from: 'Folk Metal',       to: 'Celtic Metal',      color: '#886633', desc: 'フォークメタルのケルト（アイルランド・スコットランド・ブルターニュ）文化に特化したサブジャンル。バグパイプ・ティン・ホイッスルが特徴。Eluveitieは古代ガリア語で歌う徹底ぶり。' },
+      { from: 'Folk Metal',       to: 'Viking Metal',      color: '#886633', desc: 'フォークメタルの北欧神話・ヴァイキング文化に特化した方向性。ブラックメタルからの影響も強く受けており、大地と海と神話を音で表現する。' },
+      { from: 'Symphonic Metal',  to: 'Celtic Metal',      color: '#cc8822', desc: 'シンフォニックメタルのオーケストラ的壮大さと、ケルトの民族楽器の組み合わせ。クラシックな弦楽器とバグパイプが共存するEluveitieのスタイルがその代表例。' },
+      { from: 'Industrial Metal', to: 'Nu-Metal',          color: '#555588', desc: 'インダストリアルのエレクトロニクス・サンプリングにヒップホップのグルーヴとラップを融合させた。Kornが1994年のデビューアルバムで「ラップメタル」を全く新しい次元へ押し上げた。' },
+      { from: 'Nu-Metal',         to: 'Metalcore',         color: '#664455', desc: 'ニューメタルのラウドさとハードコアパンクの攻撃性が融合した。「ブレイクダウン」（超スローで激重なリフ）とクリーンコーラスの対比が特徴。Killswitch Engageらが2000年代に確立した。' },
+      { from: 'Progressive Metal',to: 'Djent / Thall',     color: '#446688', desc: 'プログレメタルの複雑さにMeshuggahのポリリズムと7-8弦ギターの超低弦技法が融合した。VildhjartaはさらにThallという空間的で圧倒的なサウンドを独自に生み出した。' },
+    ];
+
+    const yearLines = [
+      { y: 110, label: '1950s' }, { y: 240, label: '1969' },
+      { y: 385, label: '1970s' }, { y: 430, label: '1979' },
+      { y: 545, label: '1981'  }, { y: 665, label: '1983' },
+      { y: 790, label: '1987'  }, { y: 860, label: '1989' },
+      { y: 980, label: '1991'  }, { y: 1090,label: '1992' },
+      { y: 1150,label: '1994'  }, { y: 1280,label: '1997' },
+      { y: 1370,label: '2000s' }, { y: 1490,label: '2008' },
+    ];
+
+    function renderDiagram() {
+      const container = document.getElementById('diagramContainer');
+      const svg = document.getElementById('edgeSvg');
+      svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      svg.setAttribute('width', CANVAS_W);
+      svg.setAttribute('height', CANVAS_H);
+
+      // Year lines
+      yearLines.forEach(({ y, label }) => {
+        svg.appendChild(mkSvg('line', { x1: 72, y1: y, x2: CANVAS_W, y2: y, stroke: '#1c1c1c', 'stroke-dasharray': '3 10' }));
+        const t = mkSvg('text', { x: 4, y: y + 4, 'font-size': '9', fill: '#3a3a3a', 'font-family': 'Arial,sans-serif' });
+        t.textContent = label; svg.appendChild(t);
+      });
+
+      // Edges
+      const visPaths = {};
+      edges.forEach((edge, idx) => {
+        const n1 = nodes[edge.from], n2 = nodes[edge.to];
+        if (!n1 || !n2) return;
+        const x1 = n1.cx, y1 = n1.cy + NODE_H / 2;
+        const x2 = n2.cx, y2 = n2.cy - NODE_H / 2;
+        const midY = (y1 + y2) / 2;
+        const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+
+        const vis = mkSvg('path', { d, fill: 'none', stroke: edge.color || '#cc3333', 'stroke-width': '1.5', opacity: '0.5' });
+        svg.appendChild(vis); visPaths[idx] = vis;
+
+        const hit = mkSvg('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': '18', cursor: 'pointer' });
+        hit.addEventListener('mouseenter', () => { vis.setAttribute('opacity','1'); vis.setAttribute('stroke-width','2.5'); });
+        hit.addEventListener('mouseleave', () => { vis.setAttribute('opacity','0.5'); vis.setAttribute('stroke-width','1.5'); });
+        hit.addEventListener('click', (e) => { showEdgePopup(e, edge.from, edge.to, edge.desc); });
+        svg.appendChild(hit);
+      });
+
+      // Nodes
+      Object.entries(nodes).forEach(([name, n]) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'dnode-wrap' + (n.cls ? ' ' + n.cls : '');
+        wrap.style.left = n.cx + 'px';
+        wrap.style.top  = n.cy + 'px';
+
+        const div = document.createElement('div');
+        div.className = 'dnode';
+        div.innerHTML = `<span class="dnode-name">${name}</span><span class="dnode-year">${n.year}</span>`;
+        wrap.appendChild(div);
+
+        wrap.addEventListener('click', (e) => {
+          const d = genreDesc[name];
+          if (d) showNodePopup(e, name, d);
+          e.stopPropagation();
+        });
+        container.appendChild(wrap);
+      });
+    }
+
+    function mkSvg(tag, attrs) {
+      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+      return el;
+    }
+
+    function showNodePopup(e, name, d) {
+      const popup = document.getElementById('popup');
+      popup.classList.add('node-mode');
+      document.getElementById('popupSub').textContent = d.era;
+      document.getElementById('popupDesc').textContent = d.desc;
+      const at = document.getElementById('popupArtists');
+      document.getElementById('popupArtistsText').textContent = d.artists;
+      at.classList.add('on');
+      popup.classList.add('visible');
+      positionPopup(e, popup);
+      e.stopPropagation();
+    }
+
+    function showEdgePopup(e, from, to, desc) {
+      const popup = document.getElementById('popup');
+      popup.classList.remove('node-mode');
+      document.getElementById('popupSub').textContent = from + '  →  ' + to;
+      document.getElementById('popupDesc').textContent = desc;
+      document.getElementById('popupArtists').classList.remove('on');
+      popup.classList.add('visible');
+      positionPopup(e, popup);
+      e.stopPropagation();
+    }
+
+    function positionPopup(e, popup) {
+      let x = e.clientX + 18, y = e.clientY - 10;
+      if (x + 360 > window.innerWidth)  x = e.clientX - 378;
+      if (y + 250 > window.innerHeight) y = e.clientY - 260;
+      if (y < 10) y = 10;
+      popup.style.left = x + 'px';
+      popup.style.top  = y + 'px';
+    }
+
+    function closePopup() { document.getElementById('popup').classList.remove('visible'); }
+    document.addEventListener('click', closePopup);
+
+    renderDiagram();
+  </script>
+</body>
+</html>
