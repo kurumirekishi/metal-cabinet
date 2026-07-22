@@ -1,0 +1,35 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cabinet-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-kurumi-Desktop---------Project-Metal-Cabinet/607dbb11-9bca-4d7e-9167-9c47076cb66b/scratchpad/serve_cabinet.py"],
+      "port": 8933
+    },
+    {
+      "name": "museum-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-kurumi-Desktop---------Project-Metal-Cabinet/607dbb11-9bca-4d7e-9167-9c47076cb66b/scratchpad/serve_museum.py"],
+      "port": 8932
+    },
+    {
+      "name": "atelier-site",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-kurumi-Desktop---------Project-Metal-Cabinet/607dbb11-9bca-4d7e-9167-9c47076cb66b/scratchpad/serve_atelier.py"],
+      "port": 8931
+    },
+    {
+      "name": "metal-cabinet",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-kurumi-Desktop---------Project-Metal-Cabinet/f908f2fb-9156-490b-b91a-2d3b99effff3/scratchpad/serve.py"],
+      "port": 3000
+    },
+    {
+      "name": "yokubou-prototype",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["/private/tmp/claude-501/-Users-kurumi-Desktop---------Project-Metal-Cabinet/a3a23ed6-bb03-4e4f-b3de-c07af4e843e3/scratchpad/serve_yokubou.py"],
+      "port": 8642
+    }
+  ]
+}

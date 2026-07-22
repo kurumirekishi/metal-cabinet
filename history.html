@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>メタル史 — METAL CABINET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      background: #0a0a0a; color: #e0e0e0;
+      background: #0A0F1E; color: #e0e0e0;
       font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
       min-height: 100vh; padding: 2rem 1rem;
     }
@@ -18,8 +18,8 @@
     nav::-webkit-scrollbar { display: none; }
     nav a {
       font-size: 0.75rem; letter-spacing: 0.08em; text-decoration: none;
-      padding: 5px 16px; border-radius: 20px; border: 0.5px solid #333;
-      color: #666; transition: color 0.2s, border-color 0.2s;
+      padding: 5px 16px; border-radius: 20px; border: 0.5px solid #2C3852;
+      color: #7A8398; transition: color 0.2s, border-color 0.2s;
       white-space: nowrap; flex-shrink: 0;
     }
     nav a:hover { color: #c9a84c; border-color: #c9a84c55; }
@@ -27,12 +27,12 @@
 
     header { text-align: center; margin-bottom: 2rem; }
     header h1 { font-size: 2rem; font-weight: 500; color: #f0f0f0; letter-spacing: 0.1em; }
-    header p { font-size: 0.85rem; color: #666; margin-top: 0.5rem; letter-spacing: 0.05em; }
+    header p { font-size: 0.85rem; color: #7A8398; margin-top: 0.5rem; letter-spacing: 0.05em; }
     .header-line { width: 80px; height: 2px; margin: 1rem auto 0; background: linear-gradient(90deg, #cc2222, #c9a84c); }
 
     .section-title {
       text-align: center;
-      font-family: 'Metal Mania', 'Cinzel', serif;
+      font-family: 'Cinzel', serif;
       font-size: 1.9rem;
       letter-spacing: 0.18em;
       color: #c9a84c;
@@ -52,7 +52,7 @@
     .section-title::after {
       background: linear-gradient(90deg, #c9a84c, transparent);
     }
-    .section-hint { text-align: center; font-size: 0.72rem; color: #555; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+    .section-hint { text-align: center; font-size: 0.72rem; color: #6B7488; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
 
     /* ===== DNODE WRAP (spiky border) ===== */
     .dnode-wrap {
@@ -79,10 +79,10 @@
       filter: drop-shadow(0 0 14px rgba(201,168,76,0.55)) drop-shadow(0 3px 10px rgba(0,0,0,0.8));
     }
     .dnode-wrap.source {
-      background: #2a2a2a;
+      background: #232E48;
       filter: none;
     }
-    .dnode-wrap.source:hover { background: #444; }
+    .dnode-wrap.source:hover { background: #4A5878; }
 
     /* ===== DIAGRAM ===== */
     .diagram-outer { overflow-x: auto; padding: 0 0 2rem; }
@@ -110,9 +110,9 @@
     .dnode-wrap.origin .dnode-name { color: #f0d870; font-size: 0.9rem; }
     .dnode-wrap.origin .dnode-year { color: #b89020; }
 
-    .dnode-wrap.source .dnode { background: #111; }
-    .dnode-wrap.source .dnode-name { color: #555; }
-    .dnode-wrap.source .dnode-year { color: #333; }
+    .dnode-wrap.source .dnode { background: #111A2E; }
+    .dnode-wrap.source .dnode-name { color: #6B7488; }
+    .dnode-wrap.source .dnode-year { color: #2C3852; }
 
     /* ===== POPUP ===== */
     .popup {
@@ -135,10 +135,10 @@
       margin-top: 0.7rem; line-height: 1.6;
     }
     .popup-artists.on { display: block; }
-    .popup-artists span { color: #555; }
+    .popup-artists span { color: #6B7488; }
     .popup-close {
       position: absolute; top: 0.5rem; right: 0.6rem;
-      color: #555; cursor: pointer; font-size: 1rem;
+      color: #6B7488; cursor: pointer; font-size: 1rem;
       background: none; border: none;
     }
     .popup-close:hover { color: #fff; }
@@ -209,7 +209,7 @@
 
     @keyframes glowPulse {
       0%   { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
-      40%  { color: #e05540; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
+      40%  { color: #E8C27A; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
       100% { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
     }
 
@@ -217,88 +217,79 @@
       max-width: 900px;
       margin: 0 auto 2.5rem;
       position: relative;
-      min-height: 240px;
+      min-height: 300px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       overflow: hidden;
       border-radius: 8px;
-      background: linear-gradient(135deg, #0f0f0f 0%, #1a1008 50%, #0a0a0a 100%);
-      border: 0.5px solid #2a1f0a;
+      border: 0.5px solid rgba(201,168,76,0.35);
+      background-size: cover;
+      background-position: center;
     }
 
     .page-hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 60% at 75% 50%, rgba(201,168,76,0.04) 0%, transparent 65%);
+      background: linear-gradient(180deg, rgba(10,15,30,0.08) 0%, rgba(10,15,30,0.85) 100%);
       pointer-events: none;
     }
 
     .page-hero-text {
       position: relative;
       z-index: 2;
-      padding: 2rem 2.5rem;
-      flex-shrink: 0;
-      max-width: 460px;
+      padding: 1.6rem 2.2rem;
+    }
+
+    .annex-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      color: #C9A84C;
+      border: 0.5px solid rgba(201,168,76,0.5);
+      padding: 3px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: rgba(10,15,30,0.55);
     }
 
     .page-hero h1 {
-      font-family: 'Metal Mania', 'Cinzel', serif;
-      font-size: 2.6rem;
-      font-weight: 400;
-      color: #c9a84c;
-      letter-spacing: 0.12em;
-      animation: glowPulse 3.5s ease-in-out infinite;
-      line-height: 1.1;
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #E3CE9A;
+      letter-spacing: 0.14em;
+      animation: glowPulse 4s ease-in-out infinite;
+      line-height: 1.15;
+      text-shadow: 0 2px 16px rgba(4,7,15,0.9);
     }
 
     .page-hero p {
       font-size: 0.82rem;
-      color: #5a5040;
-      margin-top: 0.6rem;
-      letter-spacing: 0.1em;
-    }
-
-    .page-hero .header-line {
-      margin-top: 1.2rem;
-      width: 80px;
-      height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
-    }
-
-    .page-hero-img {
-      position: absolute;
-      right: -10px;
-      bottom: 0;
-      height: 115%;
-      width: auto;
-      max-width: 60%;
-      object-fit: contain;
-      object-position: bottom right;
-      animation: float 4s ease-in-out infinite;
-      mix-blend-mode: lighten;
-      filter: drop-shadow(0 0 22px rgba(201,168,76,0.25));
+      color: #C5CBD8;
+      margin-top: 0.5rem;
+      letter-spacing: 0.14em;
+      text-shadow: 0 1px 10px rgba(4,7,15,0.9);
     }
   </style>
 </head>
 <body>
 
   <nav>
+    <a href="https://kurumirekishi.github.io/museum-of-hungers/" style="font-size:0.75rem; letter-spacing:0.08em; text-decoration:none; padding:5px 16px; border-radius:20px; border:0.5px solid #C9A84C88; color:#E3CE9A; background:rgba(201,168,76,0.08); white-space:nowrap;">✦ 本館</a>
     <a href="index.html">ジャンル辞典</a>
     <a href="instruments.html">楽器エフェクト</a>
     <a href="history.html" class="active">メタル史</a>
     <a href="style.html">スタイルワード</a>
   </nav>
 
-  <div class="page-hero">
+  <div class="page-hero" style="background-image:url('images/hall-history.jpg');">
     <div class="page-hero-text">
+      <span class="annex-badge">MUSEUM OF HUNGERS ─ ANNEX</span>
       <h1>METAL HISTORY</h1>
       <p>メタル音楽の誕生と進化</p>
-      <div class="header-line"></div>
     </div>
-    <img src="images/chara-band.png" class="page-hero-img" alt="">
   </div>
 
   <!-- ===== FAMILY TREE ===== -->
@@ -554,7 +545,7 @@
       { from: 'Folk Metal',       to: 'Celtic Metal',      color: '#886633', desc: 'フォークメタルのケルト（アイルランド・スコットランド・ブルターニュ）文化に特化したサブジャンル。バグパイプ・ティン・ホイッスルが特徴。Eluveitieは古代ガリア語で歌う徹底ぶり。' },
       { from: 'Folk Metal',       to: 'Viking Metal',      color: '#886633', desc: 'フォークメタルの北欧神話・ヴァイキング文化に特化した方向性。ブラックメタルからの影響も強く受けており、大地と海と神話を音で表現する。' },
       { from: 'Symphonic Metal',  to: 'Celtic Metal',      color: '#cc8822', desc: 'シンフォニックメタルのオーケストラ的壮大さと、ケルトの民族楽器の組み合わせ。クラシックな弦楽器とバグパイプが共存するEluveitieのスタイルがその代表例。' },
-      { from: 'Industrial Metal', to: 'Nu-Metal',          color: '#555588', desc: 'インダストリアルのエレクトロニクス・サンプリングにヒップホップのグルーヴとラップを融合させた。Kornが1994年のデビューアルバムで「ラップメタル」を全く新しい次元へ押し上げた。' },
+      { from: 'Industrial Metal', to: 'Nu-Metal',          color: '#6B7488588', desc: 'インダストリアルのエレクトロニクス・サンプリングにヒップホップのグルーヴとラップを融合させた。Kornが1994年のデビューアルバムで「ラップメタル」を全く新しい次元へ押し上げた。' },
       { from: 'Nu-Metal',         to: 'Metalcore',         color: '#664455', desc: 'ニューメタルのラウドさとハードコアパンクの攻撃性が融合した。「ブレイクダウン」（超スローで激重なリフ）とクリーンコーラスの対比が特徴。Killswitch Engageらが2000年代に確立した。' },
       { from: 'Progressive Metal',to: 'Djent / Thall',     color: '#446688', desc: 'プログレメタルの複雑さにMeshuggahのポリリズムと7-8弦ギターの超低弦技法が融合した。VildhjartaはさらにThallという空間的で圧倒的なサウンドを独自に生み出した。' },
     ];

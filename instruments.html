@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>楽器エフェクト辞典 — METAL CABINET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #0a0a0a;
+      background: #0A0F1E;
       color: #e0e0e0;
       font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
       min-height: 100vh;
@@ -35,8 +35,8 @@
       text-decoration: none;
       padding: 5px 16px;
       border-radius: 20px;
-      border: 0.5px solid #333;
-      color: #666;
+      border: 0.5px solid #2C3852;
+      color: #7A8398;
       transition: color 0.2s, border-color 0.2s;
       white-space: nowrap; flex-shrink: 0;
     }
@@ -58,7 +58,7 @@
 
     header p {
       font-size: 0.85rem;
-      color: #666;
+      color: #7A8398;
       margin-top: 0.5rem;
       letter-spacing: 0.05em;
     }
@@ -66,7 +66,7 @@
     .header-line {
       width: 80px;
       height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
       margin: 1rem auto 0;
     }
 
@@ -77,7 +77,7 @@
 
     .filter-label {
       font-size: 0.7rem;
-      color: #666;
+      color: #7A8398;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 0.6rem;
@@ -90,7 +90,7 @@
     }
 
     .filter-tag {
-      background: #1a1a1a;
+      background: #131B30;
       color: #c9a84c;
       font-size: 0.8rem;
       padding: 5px 16px;
@@ -103,13 +103,13 @@
 
     .filter-tag:hover, .filter-tag.active {
       background: #c9a84c;
-      color: #111;
+      color: #111A2E;
     }
 
     .filter-tag.all.active {
-      background: #c0392b;
+      background: #D9A85C;
       color: #fff;
-      border-color: #c0392b;
+      border-color: #D9A85C;
     }
 
     .cards {
@@ -121,8 +121,8 @@
     }
 
     .card {
-      background: #111;
-      border: 0.5px solid #2a2a2a;
+      background: #111A2E;
+      border: 0.5px solid #232E48;
       border-radius: 6px;
       padding: 1.2rem 1.4rem;
       position: relative;
@@ -131,14 +131,14 @@
       transition: border-color 0.2s;
     }
 
-    .card:hover { border-color: #444; }
+    .card:hover { border-color: #4A5878; }
 
     .card::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
     }
 
     .card-header {
@@ -164,7 +164,7 @@
     .card-divider {
       width: 24px;
       height: 1px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
       margin: 8px 0 10px;
     }
 
@@ -176,12 +176,12 @@
     }
 
     .effect-tag {
-      background: #1e1e1e;
-      color: #c0392b;
+      background: #1B2438;
+      color: #D9A85C;
       font-size: 0.72rem;
       padding: 3px 12px;
       border-radius: 20px;
-      border: 0.5px solid #2e2e2e;
+      border: 0.5px solid #2A3550;
     }
 
     .card-desc {
@@ -192,15 +192,15 @@
     }
 
     .suno-box {
-      background: #0d0d0d;
+      background: #0B1120;
       border-radius: 4px;
       padding: 8px 12px;
-      border-left: 2px solid #c0392b;
+      border-left: 2px solid #D9A85C;
     }
 
     .suno-label {
       font-size: 0.65rem;
-      color: #555;
+      color: #6B7488;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-bottom: 4px;
@@ -218,7 +218,7 @@
     .chuuni-section {
       max-width: 900px;
       margin: 0 auto 2rem;
-      border-top: 0.5px solid #2a2a2a;
+      border-top: 0.5px solid #232E48;
       padding-top: 1rem;
     }
 
@@ -230,7 +230,7 @@
     }
 
     .chuuni-tag {
-      background: #0d0d0d;
+      background: #0B1120;
       color: #c9a84c;
       font-size: 0.8rem;
       padding: 5px 16px;
@@ -244,7 +244,7 @@
 
     .chuuni-tag:hover, .chuuni-tag.active {
       background: #c9a84c;
-      color: #0d0d0d;
+      color: #0B1120;
       font-style: italic;
     }
 
@@ -263,8 +263,8 @@
     .modal-overlay.open { display: flex; }
 
     .modal {
-      background: #111;
-      border: 0.5px solid #333;
+      background: #111A2E;
+      border: 0.5px solid #2C3852;
       border-radius: 6px;
       padding: 1.8rem 2rem;
       max-width: 520px;
@@ -277,7 +277,7 @@
       position: absolute;
       top: 0; left: 0; right: 0;
       height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
     }
 
     .modal-close {
@@ -285,12 +285,12 @@
       top: 1rem; right: 1rem;
       background: none;
       border: none;
-      color: #555;
+      color: #6B7488;
       font-size: 1.2rem;
       cursor: pointer;
     }
 
-    .modal-close:hover { color: #c0392b; }
+    .modal-close:hover { color: #D9A85C; }
 
     .modal-title {
       font-size: 1.2rem;
@@ -309,13 +309,13 @@
     .modal-divider {
       width: 32px;
       height: 1px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
       margin-bottom: 1.2rem;
     }
 
     .modal-section-label {
       font-size: 0.65rem;
-      color: #666;
+      color: #7A8398;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-bottom: 6px;
@@ -323,7 +323,7 @@
 
     .modal-text {
       font-size: 0.85rem;
-      color: #ccc;
+      color: #C5CBD8;
       line-height: 1.7;
       margin-bottom: 1.2rem;
     }
@@ -332,7 +332,7 @@
       text-align: center;
       margin-top: 3rem;
       font-size: 0.7rem;
-      color: #333;
+      color: #2C3852;
       letter-spacing: 0.06em;
     }
 
@@ -344,7 +344,7 @@
 
     @keyframes glowPulse {
       0%   { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
-      40%  { color: #e05540; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
+      40%  { color: #E8C27A; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
       100% { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
     }
 
@@ -352,88 +352,79 @@
       max-width: 900px;
       margin: 0 auto 2.5rem;
       position: relative;
-      min-height: 240px;
+      min-height: 300px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       overflow: hidden;
       border-radius: 8px;
-      background: linear-gradient(135deg, #0f0f0f 0%, #1a1008 50%, #0a0a0a 100%);
-      border: 0.5px solid #2a1f0a;
+      border: 0.5px solid rgba(201,168,76,0.35);
+      background-size: cover;
+      background-position: center;
     }
 
     .page-hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 60% at 75% 50%, rgba(201,168,76,0.04) 0%, transparent 65%);
+      background: linear-gradient(180deg, rgba(10,15,30,0.08) 0%, rgba(10,15,30,0.85) 100%);
       pointer-events: none;
     }
 
     .page-hero-text {
       position: relative;
       z-index: 2;
-      padding: 2rem 2.5rem;
-      flex-shrink: 0;
-      max-width: 460px;
+      padding: 1.6rem 2.2rem;
+    }
+
+    .annex-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      color: #C9A84C;
+      border: 0.5px solid rgba(201,168,76,0.5);
+      padding: 3px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: rgba(10,15,30,0.55);
     }
 
     .page-hero h1 {
-      font-family: 'Metal Mania', 'Cinzel', serif;
-      font-size: 2.6rem;
-      font-weight: 400;
-      color: #c9a84c;
-      letter-spacing: 0.12em;
-      animation: glowPulse 3.5s ease-in-out infinite;
-      line-height: 1.1;
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #E3CE9A;
+      letter-spacing: 0.14em;
+      animation: glowPulse 4s ease-in-out infinite;
+      line-height: 1.15;
+      text-shadow: 0 2px 16px rgba(4,7,15,0.9);
     }
 
     .page-hero p {
       font-size: 0.82rem;
-      color: #5a5040;
-      margin-top: 0.6rem;
-      letter-spacing: 0.1em;
-    }
-
-    .page-hero .header-line {
-      margin-top: 1.2rem;
-      width: 80px;
-      height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
-    }
-
-    .page-hero-img {
-      position: absolute;
-      right: -10px;
-      bottom: 0;
-      height: 115%;
-      width: auto;
-      max-width: 60%;
-      object-fit: contain;
-      object-position: bottom right;
-      animation: float 4s ease-in-out infinite;
-      mix-blend-mode: lighten;
-      filter: drop-shadow(0 0 22px rgba(201,168,76,0.25));
+      color: #C5CBD8;
+      margin-top: 0.5rem;
+      letter-spacing: 0.14em;
+      text-shadow: 0 1px 10px rgba(4,7,15,0.9);
     }
   </style>
 </head>
 <body>
 
   <nav>
+    <a href="https://kurumirekishi.github.io/museum-of-hungers/" style="font-size:0.75rem; letter-spacing:0.08em; text-decoration:none; padding:5px 16px; border-radius:20px; border:0.5px solid #C9A84C88; color:#E3CE9A; background:rgba(201,168,76,0.08); white-space:nowrap;">✦ 本館</a>
     <a href="index.html">ジャンル辞典</a>
     <a href="instruments.html" class="active">楽器エフェクト辞典</a>
     <a href="history.html">メタル史</a>
     <a href="style.html">スタイルワード</a>
   </nav>
 
-  <div class="page-hero">
+  <div class="page-hero" style="background-image:url('images/hall-instruments.jpg');">
     <div class="page-hero-text">
+      <span class="annex-badge">MUSEUM OF HUNGERS ─ ANNEX</span>
       <h1>INSTRUMENT EFFECTS</h1>
       <p>楽器エフェクト辞典</p>
-      <div class="header-line"></div>
     </div>
-    <img src="images/chara-wolf.png" class="page-hero-img" alt="">
   </div>
 
   <div class="filter-section">
@@ -1851,7 +1842,7 @@
   </div>
 
   <footer>
-    <p>METAL CABINET — アトリエひす鳥</p>
+    <p>METAL CABINET — 欲望博物館 別館／運営 <a href="https://kurumirekishi.github.io/atelier-histori/" style="color:#C9A84C; text-decoration:none;">アトリエひす鳥</a></p>
   </footer>
 
   <script>

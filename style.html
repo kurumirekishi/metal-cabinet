@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>スタイルワード辞典 — METAL CABINET</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Shippori+Mincho:wght@500;600&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #0a0a0a;
+      background: #0A0F1E;
       color: #e0e0e0;
       font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
       min-height: 100vh;
@@ -35,8 +35,8 @@
       text-decoration: none;
       padding: 5px 16px;
       border-radius: 20px;
-      border: 0.5px solid #333;
-      color: #666;
+      border: 0.5px solid #2C3852;
+      color: #7A8398;
       transition: color 0.2s, border-color 0.2s;
       white-space: nowrap; flex-shrink: 0;
     }
@@ -46,18 +46,18 @@
 
     header { text-align: center; margin-bottom: 2.5rem; }
     header h1 { font-size: 2rem; font-weight: 500; color: #f0f0f0; letter-spacing: 0.1em; }
-    header p { font-size: 0.85rem; color: #666; margin-top: 0.5rem; letter-spacing: 0.05em; }
+    header p { font-size: 0.85rem; color: #7A8398; margin-top: 0.5rem; letter-spacing: 0.05em; }
 
     .header-line {
       width: 80px; height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
       margin: 1rem auto 0;
     }
 
     .filter-section { max-width: 900px; margin: 0 auto 2rem; }
 
     .filter-label {
-      font-size: 0.7rem; color: #666;
+      font-size: 0.7rem; color: #7A8398;
       letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem;
     }
 
@@ -65,19 +65,19 @@
 
     .filter-tag {
       font-size: 0.8rem; padding: 5px 16px; border-radius: 20px;
-      border: 0.5px solid #333; cursor: pointer; letter-spacing: 0.04em;
-      transition: background 0.2s, color 0.2s; color: #888; background: #111;
+      border: 0.5px solid #2C3852; cursor: pointer; letter-spacing: 0.04em;
+      transition: background 0.2s, color 0.2s; color: #98A0B2; background: #111A2E;
     }
 
-    .filter-tag.all:hover, .filter-tag.all.active { background: #c0392b; color: #fff; border-color: #c0392b; }
+    .filter-tag.all:hover, .filter-tag.all.active { background: #D9A85C; color: #fff; border-color: #D9A85C; }
     .filter-tag.bright:hover { color: #f0c040; border-color: #f0c04088; }
-    .filter-tag.bright.active { background: #f0c040; color: #111; border-color: #f0c040; }
-    .filter-tag.dark:hover { color: #c0392b; border-color: #c0392b88; }
-    .filter-tag.dark.active { background: #c0392b; color: #fff; border-color: #c0392b; }
+    .filter-tag.bright.active { background: #f0c040; color: #111A2E; border-color: #f0c040; }
+    .filter-tag.dark:hover { color: #D9A85C; border-color: #D9A85C88; }
+    .filter-tag.dark.active { background: #D9A85C; color: #fff; border-color: #D9A85C; }
     .filter-tag.texture:hover { color: #7a9fcb; border-color: #7a9fcb88; }
-    .filter-tag.texture.active { background: #7a9fcb; color: #111; border-color: #7a9fcb; }
+    .filter-tag.texture.active { background: #7a9fcb; color: #111A2E; border-color: #7a9fcb; }
     .filter-tag.rhythm:hover { color: #8ecf8e; border-color: #8ecf8e88; }
-    .filter-tag.rhythm.active { background: #8ecf8e; color: #111; border-color: #8ecf8e; }
+    .filter-tag.rhythm.active { background: #8ecf8e; color: #111A2E; border-color: #8ecf8e; }
 
     .cards {
       display: grid;
@@ -88,13 +88,13 @@
     }
 
     .card {
-      background: #111; border: 0.5px solid #2a2a2a;
+      background: #111A2E; border: 0.5px solid #232E48;
       border-radius: 6px; padding: 1.2rem 1.4rem;
       position: relative; overflow: hidden;
       cursor: pointer; transition: border-color 0.2s;
     }
 
-    .card:hover { border-color: #444; }
+    .card:hover { border-color: #4A5878; }
 
     .card::before {
       content: ''; position: absolute;
@@ -102,7 +102,7 @@
     }
 
     .card[data-category="bright"]::before { background: linear-gradient(90deg, #c9a84c, #f0c040); }
-    .card[data-category="dark"]::before   { background: linear-gradient(90deg, #8b0000, #c0392b); }
+    .card[data-category="dark"]::before   { background: linear-gradient(90deg, #8b0000, #D9A85C); }
     .card[data-category="texture"]::before { background: linear-gradient(90deg, #2c5f8a, #7a9fcb); }
     .card[data-category="rhythm"]::before  { background: linear-gradient(90deg, #2a6b2a, #8ecf8e); }
 
@@ -119,28 +119,28 @@
     }
 
     .cat-bright { color: #f0c040; border-color: #f0c04055; }
-    .cat-dark   { color: #c0392b; border-color: #c0392b55; }
+    .cat-dark   { color: #D9A85C; border-color: #D9A85C55; }
     .cat-texture { color: #7a9fcb; border-color: #7a9fcb55; }
     .cat-rhythm { color: #8ecf8e; border-color: #8ecf8e55; }
 
     .card-divider {
       width: 24px; height: 1px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
       margin: 8px 0 10px;
     }
 
-    .card-ja { font-size: 0.8rem; color: #bbb; line-height: 1.55; margin-bottom: 8px; }
+    .card-ja { font-size: 0.8rem; color: #B9C1D2; line-height: 1.55; margin-bottom: 8px; }
 
-    .card-genres { font-size: 0.71rem; color: #666; margin-bottom: 10px; line-height: 1.5; }
+    .card-genres { font-size: 0.71rem; color: #7A8398; margin-bottom: 10px; line-height: 1.5; }
     .card-genres span { color: #c9a84c; margin-right: 4px; }
 
     .suno-box {
-      background: #0d0d0d; border-radius: 4px;
-      padding: 7px 10px; border-left: 2px solid #c0392b;
+      background: #0B1120; border-radius: 4px;
+      padding: 7px 10px; border-left: 2px solid #D9A85C;
     }
 
     .suno-label {
-      font-size: 0.62rem; color: #555;
+      font-size: 0.62rem; color: #6B7488;
       letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3px;
     }
 
@@ -157,7 +157,7 @@
     .modal-overlay.open { display: flex; }
 
     .modal {
-      background: #111; border: 0.5px solid #333;
+      background: #111A2E; border: 0.5px solid #2C3852;
       border-radius: 6px; padding: 1.8rem 2rem;
       max-width: 520px; width: 100%; position: relative;
     }
@@ -165,41 +165,41 @@
     .modal::before {
       content: ''; position: absolute;
       top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
     }
 
     .modal-close {
       position: absolute; top: 1rem; right: 1rem;
-      background: none; border: none; color: #555; font-size: 1.2rem; cursor: pointer;
+      background: none; border: none; color: #6B7488; font-size: 1.2rem; cursor: pointer;
     }
 
-    .modal-close:hover { color: #c0392b; }
+    .modal-close:hover { color: #D9A85C; }
 
     .modal-title { font-size: 1.3rem; font-weight: 500; color: #f0f0f0; margin-bottom: 4px; letter-spacing: 0.04em; }
     .modal-cat { font-size: 0.72rem; margin-bottom: 1.2rem; }
 
     .modal-divider {
       width: 32px; height: 1px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
+      background: linear-gradient(90deg, #D9A85C, #c9a84c);
       margin-bottom: 1.2rem;
     }
 
     .modal-section-label {
-      font-size: 0.65rem; color: #666;
+      font-size: 0.65rem; color: #7A8398;
       letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px;
     }
 
-    .modal-text { font-size: 0.85rem; color: #ccc; line-height: 1.7; margin-bottom: 1.2rem; }
+    .modal-text { font-size: 0.85rem; color: #C5CBD8; line-height: 1.7; margin-bottom: 1.2rem; }
 
     .modal-pairs { display: flex; gap: 6px; flex-wrap: wrap; }
 
     .pair-tag {
       font-size: 0.72rem; padding: 3px 10px; border-radius: 12px;
-      background: #1a1a1a; border: 0.5px solid #333;
+      background: #131B30; border: 0.5px solid #2C3852;
       color: #999; font-family: 'Courier New', monospace;
     }
 
-    footer { text-align: center; margin-top: 3rem; font-size: 0.7rem; color: #333; letter-spacing: 0.06em; }
+    footer { text-align: center; margin-top: 3rem; font-size: 0.7rem; color: #2C3852; letter-spacing: 0.06em; }
 
     @keyframes float {
       0%   { transform: translateY(0px); }
@@ -209,7 +209,7 @@
 
     @keyframes glowPulse {
       0%   { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
-      40%  { color: #e05540; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
+      40%  { color: #E8C27A; text-shadow: 0 0 18px rgba(220,80,50,0.8), 0 0 50px rgba(220,80,50,0.5), 0 0 80px rgba(220,80,50,0.2); }
       100% { color: #c9a84c; text-shadow: 0 0 10px rgba(201,168,76,0.6), 0 0 30px rgba(201,168,76,0.3); }
     }
 
@@ -217,88 +217,79 @@
       max-width: 900px;
       margin: 0 auto 2.5rem;
       position: relative;
-      min-height: 240px;
+      min-height: 300px;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       overflow: hidden;
       border-radius: 8px;
-      background: linear-gradient(135deg, #0f0f0f 0%, #1a1008 50%, #0a0a0a 100%);
-      border: 0.5px solid #2a1f0a;
+      border: 0.5px solid rgba(201,168,76,0.35);
+      background-size: cover;
+      background-position: center;
     }
 
     .page-hero::before {
       content: '';
       position: absolute;
       inset: 0;
-      background:
-        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
-        radial-gradient(ellipse 50% 60% at 75% 50%, rgba(201,168,76,0.04) 0%, transparent 65%);
+      background: linear-gradient(180deg, rgba(10,15,30,0.08) 0%, rgba(10,15,30,0.85) 100%);
       pointer-events: none;
     }
 
     .page-hero-text {
       position: relative;
       z-index: 2;
-      padding: 2rem 2.5rem;
-      flex-shrink: 0;
-      max-width: 460px;
+      padding: 1.6rem 2.2rem;
+    }
+
+    .annex-badge {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      color: #C9A84C;
+      border: 0.5px solid rgba(201,168,76,0.5);
+      padding: 3px 14px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: rgba(10,15,30,0.55);
     }
 
     .page-hero h1 {
-      font-family: 'Metal Mania', 'Cinzel', serif;
-      font-size: 2.6rem;
-      font-weight: 400;
-      color: #c9a84c;
-      letter-spacing: 0.12em;
-      animation: glowPulse 3.5s ease-in-out infinite;
-      line-height: 1.1;
+      font-family: 'Cinzel', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: #E3CE9A;
+      letter-spacing: 0.14em;
+      animation: glowPulse 4s ease-in-out infinite;
+      line-height: 1.15;
+      text-shadow: 0 2px 16px rgba(4,7,15,0.9);
     }
 
     .page-hero p {
       font-size: 0.82rem;
-      color: #5a5040;
-      margin-top: 0.6rem;
-      letter-spacing: 0.1em;
-    }
-
-    .page-hero .header-line {
-      margin-top: 1.2rem;
-      width: 80px;
-      height: 2px;
-      background: linear-gradient(90deg, #c0392b, #c9a84c);
-    }
-
-    .page-hero-img {
-      position: absolute;
-      right: -10px;
-      bottom: 0;
-      height: 115%;
-      width: auto;
-      max-width: 60%;
-      object-fit: contain;
-      object-position: bottom right;
-      animation: float 4s ease-in-out infinite;
-      mix-blend-mode: lighten;
-      filter: drop-shadow(0 0 22px rgba(201,168,76,0.25));
+      color: #C5CBD8;
+      margin-top: 0.5rem;
+      letter-spacing: 0.14em;
+      text-shadow: 0 1px 10px rgba(4,7,15,0.9);
     }
   </style>
 </head>
 <body>
 
   <nav>
+    <a href="https://kurumirekishi.github.io/museum-of-hungers/" style="font-size:0.75rem; letter-spacing:0.08em; text-decoration:none; padding:5px 16px; border-radius:20px; border:0.5px solid #C9A84C88; color:#E3CE9A; background:rgba(201,168,76,0.08); white-space:nowrap;">✦ 本館</a>
     <a href="index.html">ジャンル辞典</a>
     <a href="instruments.html">楽器エフェクト辞典</a>
     <a href="history.html">メタル史</a>
     <a href="style.html" class="active">スタイルワード</a>
   </nav>
 
-  <div class="page-hero">
+  <div class="page-hero" style="background-image:url('images/hall-style.jpg');">
     <div class="page-hero-text">
+      <span class="annex-badge">MUSEUM OF HUNGERS ─ ANNEX</span>
       <h1>STYLE WORDS</h1>
       <p>Sunoのstyle欄キーワード集</p>
-      <div class="header-line"></div>
     </div>
-    <img src="images/chara-cats.png" class="page-hero-img" alt="">
   </div>
 
   <div class="filter-section">
@@ -885,7 +876,7 @@
     </div>
   </div>
 
-  <footer><p>METAL CABINET — アトリエひす鳥</p></footer>
+  <footer><p>METAL CABINET — 欲望博物館 別館／運営 <a href="https://kurumirekishi.github.io/atelier-histori/" style="color:#C9A84C; text-decoration:none;">アトリエひす鳥</a></p></footer>
 
   <script>
     const details = {
